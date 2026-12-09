@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --font-newsreader: 'Newsreader', Georgia, serif;
+  --font-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-plex-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --bg-basalt: #161513;
+  --bg-basalt-elev: #211F1C;
+  --bg-limestone: #EEECE7;
+  --bg-limestone-soft: #E4E1DA;
+  --ink-timber: #1E1916;
+  --ink-ash: #5C564F;
+  --ink-chalk: #F4F2ED;
+  --ink-chalk-muted: #B8B2A8;
+  --accent-narra: #7D4624;
+  --accent-narra-dark: #B87344;
+  --line-hairline: rgba(30, 25, 22, 0.14);
+  --line-hairline-dark: rgba(244, 242, 237, 0.16);
+  --ease-weight: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 200ms;
+  --dur-ui: 350ms;
+  --dur-scene: 750ms;
+}
+
+@theme inline {
+  --color-basalt: var(--bg-basalt);
+  --color-basalt-elev: var(--bg-basalt-elev);
+  --color-limestone: var(--bg-limestone);
+  --color-limestone-soft: var(--bg-limestone-soft);
+  --color-timber: var(--ink-timber);
+  --color-ash: var(--ink-ash);
+  --color-chalk: var(--ink-chalk);
+  --color-chalk-muted: var(--ink-chalk-muted);
+  --color-narra: var(--accent-narra);
+  --color-narra-dark: var(--accent-narra-dark);
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg-limestone);
+  color: var(--ink-timber);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-limestone);
+  color: var(--ink-timber);
+  overflow-x: clip;
+}
+
+/* Visible, on-brand focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-narra);
+  outline-offset: 3px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--accent-narra-dark);
+}
+
+/* Editorial typography helpers */
+.type-hero {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.type-h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.type-card {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.3vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.type-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.type-mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Hide native scrollbars on drag carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
