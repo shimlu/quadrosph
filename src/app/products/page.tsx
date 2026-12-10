@@ -42,21 +42,23 @@ export default async function ProductsPage({
             <Link
               key={cat.slug}
               href={`/products/category/${cat.slug}`}
-              className="group block focus-visible:outline-2 focus-visible:outline-narra focus-visible:outline-offset-4"
+              className="group block active:scale-[0.99] transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-narra focus-visible:outline-offset-4"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-limestone-soft mb-3.5">
-                <PreviewImage
-                  src={cat.previewImage}
-                  alt={cat.name}
-                  cropMode={cat.cropMode}
-                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                />
+                <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]">
+                  <PreviewImage
+                    src={cat.previewImage}
+                    alt={cat.name}
+                    cropMode={cat.cropMode}
+                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  />
+                </div>
               </div>
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="type-card text-timber group-hover:text-narra transition-colors">
                   {cat.name}
                 </h2>
-                <span className="type-mono text-ash group-hover:text-narra" aria-hidden="true">
+                <span className="link-arrow type-mono text-ash group-hover:text-narra" aria-hidden="true">
                   →
                 </span>
               </div>

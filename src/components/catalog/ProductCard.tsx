@@ -34,23 +34,25 @@ export function ProductCard({
       href={`/products/${product.slug}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group block focus-visible:outline-2 focus-visible:outline-narra focus-visible:outline-offset-4"
+      className="group block active:scale-[0.99] transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-narra focus-visible:outline-offset-4"
     >
       <motion.div
         layoutId={`product-hero-${product.slug}`}
         transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
         className="relative aspect-[4/5] w-full overflow-hidden bg-limestone-soft"
       >
-        <PreviewImage
-          src={primaryImage.src}
-          alt={primaryImage.alt}
-          cropMode={primaryImage.cropMode}
-          sizes={sizes}
-        />
+        <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]">
+          <PreviewImage
+            src={primaryImage.src}
+            alt={primaryImage.alt}
+            cropMode={primaryImage.cropMode}
+            sizes={sizes}
+          />
+        </div>
 
         {secondaryImage && (
           <div
-            className={`absolute inset-0 transition-opacity duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`absolute inset-0 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035] ${
               hovered ? 'opacity-100' : 'opacity-0'
             }`}
             aria-hidden="true"
@@ -70,6 +72,12 @@ export function ProductCard({
           <h3 className="type-card text-timber group-hover:text-narra transition-colors duration-200">
             {product.name}
           </h3>
+          <span
+            className="type-mono text-narra opacity-0 -translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            aria-hidden="true"
+          >
+            →
+          </span>
         </div>
         <p className="type-mono text-ash">
           {product.collection}

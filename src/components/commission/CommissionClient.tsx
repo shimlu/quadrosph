@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { CATEGORIES } from '@/data/categories';
 import { buildWhatsAppUrl, getMessengerUrl } from '@/lib/messaging';
+import { Reveal, TextReveal, StaggerGroup, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 export function CommissionClient() {
   const [category, setCategory] = useState('dining-tables');
@@ -39,37 +40,43 @@ export function CommissionClient() {
   return (
     <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-28">
       <header className="max-w-3xl pb-12 border-b border-[var(--line-hairline)]">
-        <p className="type-mono text-ash uppercase mb-3">Bespoke Atelier</p>
-        <h1 className="type-h2 text-timber mb-4">Cut to your architecture.</h1>
-        <p className="type-body text-ash">
-          Standard pieces are starting points. Our workshop fabricates custom slab lengths, floor-to-ceiling modular cabinetry, and solid-core doors to your floor plan.
-        </p>
+        <Reveal immediate y={12}>
+          <p className="type-mono text-ash uppercase mb-3">Bespoke Atelier</p>
+        </Reveal>
+        <h1 className="type-h2 text-timber mb-4">
+          <TextReveal immediate delay={0.08}>Cut to your architecture.</TextReveal>
+        </h1>
+        <Reveal immediate delay={0.18} y={14}>
+          <p className="type-body text-ash">
+            Standard pieces are starting points. Our workshop fabricates custom slab lengths, floor-to-ceiling modular cabinetry, and solid-core doors to your floor plan.
+          </p>
+        </Reveal>
       </header>
 
       {/* 3-Step Process */}
-      <section className="py-12 border-b border-[var(--line-hairline)] grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="space-y-2">
+      <StaggerGroup className="py-12 border-b border-[var(--line-hairline)] grid grid-cols-1 md:grid-cols-3 gap-8">
+        <StaggerItem className="space-y-2">
           <span className="type-mono text-narra">PHASE I</span>
           <h2 className="type-card text-timber">Brief & Timber Selection</h2>
           <p className="text-sm text-ash leading-relaxed">
             Share room dimensions, seating capacity, or wall elevations. Select Narra slabs or seasoned Mahogany boards in person or via video walkthrough.
           </p>
-        </div>
-        <div className="space-y-2">
+        </StaggerItem>
+        <StaggerItem className="space-y-2">
           <span className="type-mono text-narra">PHASE II</span>
           <h2 className="type-card text-timber">Shop Drawings & Joinery</h2>
           <p className="text-sm text-ash leading-relaxed">
             Our millwork team confirms clearances, hardware, and finish samples before cutting timber.
           </p>
-        </div>
-        <div className="space-y-2">
+        </StaggerItem>
+        <StaggerItem className="space-y-2">
           <span className="type-mono text-narra">PHASE III</span>
           <h2 className="type-card text-timber">Finishing & Installation</h2>
           <p className="text-sm text-ash leading-relaxed">
             Hand-sanded, oil-rubbed, and delivered directly for residential or site installation.
           </p>
-        </div>
-      </section>
+        </StaggerItem>
+      </StaggerGroup>
 
       {/* Client-side Bespoke Brief Composer (WhatsApp + Messenger, zero API) */}
       <section className="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -150,14 +157,14 @@ export function CommissionClient() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex min-h-[52px] items-center justify-center bg-basalt text-chalk px-6 type-label hover:bg-basalt-elev transition-colors"
+              className="btn-primary flex-1 inline-flex min-h-[52px] items-center justify-center px-6 type-label"
             >
               Send Brief via WhatsApp
             </a>
             <button
               type="button"
               onClick={handleMessenger}
-              className="flex-1 inline-flex min-h-[52px] items-center justify-center border border-timber px-6 type-label text-timber hover:bg-timber hover:text-chalk transition-colors"
+              className="btn-outline flex-1 inline-flex min-h-[52px] items-center justify-center border border-timber px-6 type-label text-timber cursor-pointer"
             >
               {copied ? 'Brief Copied — Opening Messenger' : 'Copy & Open Messenger'}
             </button>

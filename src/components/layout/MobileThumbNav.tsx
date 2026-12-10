@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X, Menu, ArrowUpRight } from 'lucide-react';
 import { SHOWROOM } from '@/data/showroom';
 import { useQuote } from '@/components/providers/QuoteProvider';
+import { EASE_SETTLE } from '@/components/ui/MotionPrimitives';
 
 const OVERLAY_LINKS = [
   { href: '/products', label: 'Products' },
@@ -50,7 +51,10 @@ export function MobileThumbNav() {
     <>
       {/* Thumb-zone bottom navigation pill (mobile only, hidden on PDP where sticky bar takes priority) */}
       {!isPdp && (
-        <div
+        <motion.div
+          initial={{ y: 24, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.45, delay: 0.2, ease: EASE_SETTLE }}
           className="fixed left-1/2 z-40 -translate-x-1/2 md:hidden"
           style={{ bottom: 'calc(16px + env(safe-area-inset-bottom))' }}
         >
@@ -58,7 +62,7 @@ export function MobileThumbNav() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-full px-4 type-label text-chalk"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-full px-4 type-label text-chalk active:scale-95 transition-transform"
               aria-expanded={open}
               aria-controls="mobile-nav-overlay"
             >
@@ -69,12 +73,12 @@ export function MobileThumbNav() {
             <button
               type="button"
               onClick={openDrawer}
-              className="inline-flex min-h-[44px] items-center rounded-full px-4 type-label text-chalk-muted hover:text-chalk"
+              className="inline-flex min-h-[44px] items-center rounded-full px-4 type-label text-chalk-muted hover:text-chalk active:scale-95 transition-all"
             >
               Quote ({items.length})
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* Full-screen mobile navigation overlay */}
@@ -83,6 +87,7 @@ export function MobileThumbNav() {
           <motion.div
             id="mobile-nav-overlay"
             ref={overlayRef}
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
@@ -98,7 +103,7 @@ export function MobileThumbNav() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline-dark)] text-chalk"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline-dark)] text-chalk active:scale-95 transition-transform"
                 aria-label="Close navigation menu"
               >
                 <X className="h-5 w-5" />
@@ -106,18 +111,27 @@ export function MobileThumbNav() {
             </div>
 
             <nav aria-label="Mobile navigation" className="my-8 flex flex-col gap-3">
-              {OVERLAY_LINKS.map((link) => (
-                <Link
+              {OVERLAY_LINKS.map((link, idx) => (
+                <motion.div
                   key={link.href}
-                  href={link.href}
-                  className="font-serif text-3xl font-light tracking-tight py-1.5 text-chalk hover:text-narra-dark transition-colors"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.06 + idx * 0.05, duration: 0.45, ease: EASE_SETTLE }}
                 >
-                  {link.label}
-                </Link>
+                  <Link
+                    href={link.href}
+                    className="group flex items-center justify-between font-serif text-3xl font-light tracking-tight py-1.5 text-chalk hover:text-narra-dark transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    <span className="link-arrow text-lg opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 
-            <div className="border-t border-[var(--line-hairline-dark)] pt-5 flex flex-col gap-3">
+            <div className="border-t border-[var(--line-hairline-dark)] pt-5 flex flex-col gap-3" data-theme="dark">
               <div className="flex items-center justify-between">
                 <span className="type-mono text-chalk-muted">SHOWROOM</span>
                 <a href={`tel:${SHOWROOM.phones[0].replace(/\s+/g, '')}`} className="type-mono text-chalk">
@@ -127,7 +141,7 @@ export function MobileThumbNav() {
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <Link
                   href="/showroom#book"
-                  className="inline-flex min-h-[44px] items-center justify-center border border-[var(--line-hairline-dark)] px-4 type-label text-chalk"
+                  className="btn-outline inline-flex min-h-[44px] items-center justify-center border border-[var(--line-hairline-dark)] px-4 type-label text-chalk"
                 >
                   Book a Visit
                 </Link>
@@ -137,7 +151,7 @@ export function MobileThumbNav() {
                     setOpen(false);
                     openDrawer();
                   }}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-chalk px-4 type-label text-timber"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-chalk px-4 type-label text-timber hover:bg-limestone-soft active:scale-[0.985] transition-all"
                 >
                   Quote ({items.length}) <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>

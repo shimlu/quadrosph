@@ -7,6 +7,7 @@ import { X, Minus, Plus, Copy, Check } from 'lucide-react';
 import { useQuote, MAX_QUOTE_ITEMS } from '@/components/providers/QuoteProvider';
 import { PreviewImage } from '@/components/ui/PreviewImage';
 import { buildWhatsAppUrl, getMessengerUrl } from '@/lib/messaging';
+import { EASE_SETTLE } from '@/components/ui/MotionPrimitives';
 
 export function QuoteDrawer() {
   const { items, isOpen, closeDrawer, removeItem, updateQty, clearQuote, buildQuoteText } =
@@ -89,14 +90,14 @@ export function QuoteDrawer() {
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close quote drawer"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-timber hover:text-narra"
+                className="btn-icon inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-transparent text-timber hover:text-narra cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Items */}
-            <div className="flex-1 overflow-y-auto px-5 py-5">
+            <div data-lenis-prevent className="flex-1 overflow-y-auto px-5 py-5">
               {items.length === 0 ? (
                 <div className="py-16 text-center space-y-4">
                   <p className="type-card text-timber">Your quote list is empty.</p>
@@ -107,76 +108,89 @@ export function QuoteDrawer() {
                     <Link
                       href="/products"
                       onClick={closeDrawer}
-                      className="type-label inline-flex min-h-[44px] items-center text-narra underline underline-offset-4"
+                      className="link-editorial type-label inline-flex min-h-[44px] items-center gap-1.5 text-narra"
                     >
-                      Browse products →
+                      <span>Browse products</span>
+                      <span className="link-arrow" aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
               ) : (
                 <ul className="divide-y divide-[var(--line-hairline)]">
-                  {items.map((item) => (
-                    <li key={item.key} className="py-4 flex gap-4">
-                      <Link
-                        href={`/products/${item.slug}?finish=${encodeURIComponent(item.finishId)}`}
-                        onClick={closeDrawer}
-                        className="relative h-24 w-20 shrink-0 overflow-hidden bg-limestone-soft"
+                  <AnimatePresence initial={false}>
+                    {items.map((item) => (
+                      <motion.li
+                        key={item.key}
+                        layout
+                        initial={{ opacity: 0, x: 16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 24, height: 0 }}
+                        transition={{ duration: 0.25, ease: EASE_SETTLE }}
+                        className="py-4 flex gap-4 overflow-hidden"
                       >
-                        <PreviewImage
-                          src={item.imageSrc}
-                          alt={item.name}
-                          cropMode={item.cropMode}
-                          sizes="80px"
-                        />
-                      </Link>
-
-                      <div className="flex-1 min-w-0 flex flex-col justify-between">
-                        <div>
-                          <div className="flex items-start justify-between gap-2">
-                            <Link
-                              href={`/products/${item.slug}?finish=${encodeURIComponent(item.finishId)}`}
-                              onClick={closeDrawer}
-                              className="text-sm font-medium text-timber hover:text-narra truncate"
-                            >
-                              {item.name}
-                            </Link>
-                            <button
-                              type="button"
-                              onClick={() => removeItem(item.key)}
-                              className="type-mono text-ash hover:text-timber shrink-0"
-                              aria-label={`Remove ${item.name}`}
-                            >
-                              Remove
-                            </button>
+                        <Link
+                          href={`/products/${item.slug}?finish=${encodeURIComponent(item.finishId)}`}
+                          onClick={closeDrawer}
+                          className="relative h-24 w-20 shrink-0 overflow-hidden bg-limestone-soft group"
+                        >
+                          <div className="h-full w-full transition-transform duration-300 group-hover:scale-105">
+                            <PreviewImage
+                              src={item.imageSrc}
+                              alt={item.name}
+                              cropMode={item.cropMode}
+                              sizes="80px"
+                            />
                           </div>
-                          <p className="type-mono text-ash mt-0.5 truncate">{item.finishName}</p>
-                          <p className="type-mono text-ash">{item.dimensionsLabel}</p>
-                        </div>
+                        </Link>
 
-                        <div className="flex items-center gap-2 pt-2">
-                          <div className="inline-flex items-center border border-[var(--line-hairline)]">
-                            <button
-                              type="button"
-                              onClick={() => updateQty(item.key, -1)}
-                              aria-label={`Decrease quantity of ${item.name}`}
-                              className="inline-flex h-8 w-8 items-center justify-center text-timber hover:bg-limestone-soft"
-                            >
-                              <Minus className="h-3 w-3" />
-                            </button>
-                            <span className="px-2.5 type-mono text-timber">{item.quantity}</span>
-                            <button
-                              type="button"
-                              onClick={() => updateQty(item.key, 1)}
-                              aria-label={`Increase quantity of ${item.name}`}
-                              className="inline-flex h-8 w-8 items-center justify-center text-timber hover:bg-limestone-soft"
-                            >
-                              <Plus className="h-3 w-3" />
-                            </button>
+                        <div className="flex-1 min-w-0 flex flex-col justify-between">
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <Link
+                                href={`/products/${item.slug}?finish=${encodeURIComponent(item.finishId)}`}
+                                onClick={closeDrawer}
+                                className="text-sm font-medium text-timber hover:text-narra truncate transition-colors"
+                              >
+                                {item.name}
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => removeItem(item.key)}
+                                className="type-mono text-ash hover:text-timber shrink-0 transition-colors cursor-pointer"
+                                aria-label={`Remove ${item.name}`}
+                              >
+                                Remove
+                              </button>
+                            </div>
+                            <p className="type-mono text-ash mt-0.5 truncate">{item.finishName}</p>
+                            <p className="type-mono text-ash">{item.dimensionsLabel}</p>
+                          </div>
+
+                          <div className="flex items-center gap-2 pt-2">
+                            <div className="inline-flex items-center border border-[var(--line-hairline)]">
+                              <button
+                                type="button"
+                                onClick={() => updateQty(item.key, -1)}
+                                aria-label={`Decrease quantity of ${item.name}`}
+                                className="inline-flex h-8 w-8 items-center justify-center text-timber hover:bg-limestone-soft active:scale-90 transition-all cursor-pointer"
+                              >
+                                <Minus className="h-3 w-3" />
+                              </button>
+                              <span className="px-2.5 type-mono text-timber">{item.quantity}</span>
+                              <button
+                                type="button"
+                                onClick={() => updateQty(item.key, 1)}
+                                aria-label={`Increase quantity of ${item.name}`}
+                                className="inline-flex h-8 w-8 items-center justify-center text-timber hover:bg-limestone-soft active:scale-90 transition-all cursor-pointer"
+                              >
+                                <Plus className="h-3 w-3" />
+                              </button>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </li>
-                  ))}
+                      </motion.li>
+                    ))}
+                  </AnimatePresence>
                 </ul>
               )}
             </div>
@@ -187,7 +201,7 @@ export function QuoteDrawer() {
                 <button
                   type="button"
                   onClick={handleCopyQuote}
-                  className="flex w-full min-h-[48px] items-center justify-center gap-2 border border-timber bg-transparent text-timber type-label hover:bg-timber hover:text-chalk transition-colors"
+                  className="btn-outline flex w-full min-h-[48px] items-center justify-center gap-2 border border-timber bg-transparent text-timber type-label cursor-pointer"
                 >
                   {copiedMode === 'copy' ? (
                     <>
@@ -206,7 +220,7 @@ export function QuoteDrawer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full min-h-[50px] items-center justify-center bg-basalt text-chalk type-label hover:bg-basalt-elev transition-colors"
+                  className="btn-primary flex w-full min-h-[50px] items-center justify-center type-label"
                 >
                   Send Quote via WhatsApp
                 </a>
@@ -215,7 +229,7 @@ export function QuoteDrawer() {
                   <button
                     type="button"
                     onClick={handleMessenger}
-                    className="type-label inline-flex min-h-[44px] items-center text-timber hover:text-narra transition-colors"
+                    className="link-editorial type-label inline-flex min-h-[44px] items-center text-timber hover:text-narra cursor-pointer"
                   >
                     {copiedMode === 'messenger'
                       ? 'Copied — Opening Messenger →'
@@ -224,7 +238,7 @@ export function QuoteDrawer() {
                   <button
                     type="button"
                     onClick={clearQuote}
-                    className="type-mono min-h-[44px] text-ash hover:text-timber"
+                    className="type-mono min-h-[44px] text-ash hover:text-timber transition-colors cursor-pointer"
                   >
                     Clear all
                   </button>

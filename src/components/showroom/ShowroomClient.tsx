@@ -6,6 +6,7 @@ import { CATEGORIES } from '@/data/categories';
 import { PreviewImage } from '@/components/ui/PreviewImage';
 import { OpenFrameDatum } from '@/components/ui/OpenFrameDatum';
 import { buildWhatsAppUrl, getMessengerUrl } from '@/lib/messaging';
+import { Reveal, TextReveal } from '@/components/ui/MotionPrimitives';
 
 export function ShowroomClient() {
   const [visitDate, setVisitDate] = useState('');
@@ -42,12 +43,19 @@ export function ShowroomClient() {
       >
         <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5 space-y-6">
-            <p className="type-mono text-chalk-muted uppercase">Showroom & Workshop</p>
-            <h1 className="type-hero text-chalk">Visit the showroom.</h1>
-            <p className="type-body text-chalk-muted">
-              Walk the studio, inspect joinery joints in person, and compare oiled hardwood finishes in natural daylight.
-            </p>
-            <dl className="space-y-3 pt-2 type-mono text-chalk-muted border-t border-[var(--line-hairline-dark)]">
+            <Reveal immediate y={12}>
+              <p className="type-mono text-chalk-muted uppercase">Showroom & Workshop</p>
+            </Reveal>
+            <h1 className="type-hero text-chalk">
+              <TextReveal immediate delay={0.08}>Visit the showroom.</TextReveal>
+            </h1>
+            <Reveal immediate delay={0.18} y={14}>
+              <p className="type-body text-chalk-muted">
+                Walk the studio, inspect joinery joints in person, and compare oiled hardwood finishes in natural daylight.
+              </p>
+            </Reveal>
+            <Reveal immediate delay={0.26} y={12}>
+              <dl className="space-y-3 pt-2 type-mono text-chalk-muted border-t border-[var(--line-hairline-dark)]">
               <div className="pt-3">
                 <dt className="text-chalk">ADDRESS</dt>
                 <dd className="mt-0.5">{SHOWROOM.address}</dd>
@@ -71,6 +79,7 @@ export function ShowroomClient() {
                 </dd>
               </div>
             </dl>
+            </Reveal>
           </div>
 
           <div className="lg:col-span-7">
@@ -190,14 +199,14 @@ export function ShowroomClient() {
                 href={whatsappBookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex min-h-[52px] items-center justify-center bg-basalt text-chalk px-6 type-label hover:bg-basalt-elev transition-colors"
+                className="btn-primary flex-1 inline-flex min-h-[52px] items-center justify-center px-6 type-label"
               >
                 Confirm via WhatsApp
               </a>
               <button
                 type="button"
                 onClick={handleMessenger}
-                className="flex-1 inline-flex min-h-[52px] items-center justify-center border border-timber px-6 type-label text-timber hover:bg-timber hover:text-chalk transition-colors"
+                className="btn-outline flex-1 inline-flex min-h-[52px] items-center justify-center border border-timber px-6 type-label text-timber cursor-pointer"
               >
                 {copied ? 'Copied — Opening Messenger' : 'Book on Messenger'}
               </button>

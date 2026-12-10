@@ -273,7 +273,7 @@ export function ProductDetailClient({
                         aria-checked={selected}
                         aria-label={f.name}
                         onClick={() => selectFinish(f.id)}
-                        className={`relative h-12 w-12 overflow-hidden border transition-all ${
+                        className={`relative h-12 w-12 overflow-hidden border transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
                           selected
                             ? 'ring-2 ring-narra ring-offset-2 ring-offset-limestone border-narra'
                             : 'border-[var(--line-hairline)] hover:border-timber'
@@ -294,24 +294,28 @@ export function ProductDetailClient({
             <div className="flex items-center justify-between">
               <span className="type-mono text-ash uppercase">Dimensions</span>
               <div className="inline-flex border border-[var(--line-hairline)]" role="group" aria-label="Dimension units">
-                <button
-                  type="button"
-                  onClick={() => setUnit('cm')}
-                  className={`min-h-[36px] px-3 type-mono ${
-                    unit === 'cm' ? 'bg-basalt text-chalk' : 'text-ash hover:text-timber'
-                  }`}
-                >
-                  CM
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setUnit('in')}
-                  className={`min-h-[36px] px-3 type-mono ${
-                    unit === 'in' ? 'bg-basalt text-chalk' : 'text-ash hover:text-timber'
-                  }`}
-                >
-                  IN
-                </button>
+                {(['cm', 'in'] as const).map((u) => {
+                  const isActive = unit === u;
+                  return (
+                    <button
+                      key={u}
+                      type="button"
+                      onClick={() => setUnit(u)}
+                      className={`relative min-h-[36px] px-3 type-mono transition-colors cursor-pointer ${
+                        isActive ? 'text-chalk' : 'text-ash hover:text-timber'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="pdp-unit-active"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 bg-basalt"
+                        />
+                      )}
+                      <span className="relative z-10 uppercase">{u}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -362,7 +366,7 @@ export function ProductDetailClient({
             <button
               type="button"
               onClick={handleAddToQuote}
-              className="flex w-full min-h-[52px] items-center justify-center bg-basalt text-chalk type-label hover:bg-basalt-elev transition-colors cursor-pointer"
+              className="btn-primary flex w-full min-h-[52px] items-center justify-center type-label cursor-pointer"
             >
               {primaryButtonLabel}
             </button>

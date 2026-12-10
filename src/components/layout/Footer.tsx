@@ -34,22 +34,22 @@ export function Footer() {
           <div className="md:col-span-2 space-y-3">
             <h2 className="type-mono text-chalk-muted uppercase">Products</h2>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/products" className="text-chalk/85 hover:text-chalk">All 16 Categories</Link></li>
-              <li><Link href="/products/category/dining-tables" className="text-chalk/85 hover:text-chalk">Dining Tables</Link></li>
-              <li><Link href="/products/category/bed-frames" className="text-chalk/85 hover:text-chalk">Bed Frames</Link></li>
-              <li><Link href="/products/category/modular-cabinets" className="text-chalk/85 hover:text-chalk">Modular Cabinets</Link></li>
-              <li><Link href="/commission" className="text-chalk/85 hover:text-chalk">Bespoke Commission</Link></li>
+              <li><Link href="/products" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">All 16 Categories</Link></li>
+              <li><Link href="/products/category/dining-tables" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Dining Tables</Link></li>
+              <li><Link href="/products/category/bed-frames" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Bed Frames</Link></li>
+              <li><Link href="/products/category/modular-cabinets" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Modular Cabinets</Link></li>
+              <li><Link href="/commission" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Bespoke Commission</Link></li>
             </ul>
           </div>
 
           <div className="md:col-span-2 space-y-3">
             <h2 className="type-mono text-chalk-muted uppercase">Workshop</h2>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/materials" className="text-chalk/85 hover:text-chalk">Materials Library</Link></li>
-              <li><Link href="/spaces" className="text-chalk/85 hover:text-chalk">Spaces</Link></li>
-              <li><Link href="/designers" className="text-chalk/85 hover:text-chalk">Workshop &amp; Makers</Link></li>
-              <li><Link href="/showroom" className="text-chalk/85 hover:text-chalk">Showroom</Link></li>
-              <li><Link href="/contact" className="text-chalk/85 hover:text-chalk">Direct Concierge</Link></li>
+              <li><Link href="/materials" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Materials Library</Link></li>
+              <li><Link href="/spaces" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Spaces</Link></li>
+              <li><Link href="/designers" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Workshop &amp; Makers</Link></li>
+              <li><Link href="/showroom" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Showroom</Link></li>
+              <li><Link href="/contact" className="nav-link-underline inline-block pb-0.5 text-chalk/85 hover:text-chalk transition-colors">Direct Concierge</Link></li>
             </ul>
           </div>
 
@@ -64,10 +64,10 @@ export function Footer() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-chalk hover:text-narra-dark transition-colors"
+                  className="link-editorial inline-flex items-center gap-2 pb-1 text-chalk hover:text-narra-dark transition-colors"
                 >
                   <span>WhatsApp ({SHOWROOM.phones[0]})</span>
-                  <span aria-hidden="true">→</span>
+                  <span className="link-arrow" aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
@@ -75,19 +75,19 @@ export function Footer() {
                   href={messengerHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-chalk hover:text-narra-dark transition-colors"
+                  className="link-editorial inline-flex items-center gap-2 pb-1 text-chalk hover:text-narra-dark transition-colors"
                 >
                   <span>Messenger</span>
-                  <span aria-hidden="true">→</span>
+                  <span className="link-arrow" aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
                 <Link
                   href="/showroom#book"
-                  className="inline-flex items-center gap-2 text-chalk-muted hover:text-chalk transition-colors"
+                  className="link-editorial inline-flex items-center gap-2 pb-1 text-chalk-muted hover:text-chalk transition-colors"
                 >
                   <span>Book a Visit</span>
-                  <span aria-hidden="true">→</span>
+                  <span className="link-arrow" aria-hidden="true">→</span>
                 </Link>
               </li>
             </ul>

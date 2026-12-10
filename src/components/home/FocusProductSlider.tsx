@@ -2,9 +2,11 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { CategoryDefinition } from '@/types/catalog';
 import { PreviewImage } from '@/components/ui/PreviewImage';
+import { EASE_SETTLE } from '@/components/ui/MotionPrimitives';
 
 interface FocusProductSliderProps {
   categories: CategoryDefinition[];
@@ -211,14 +213,16 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
                   href={`/products/category/${cat.slug}`}
                   draggable={false}
                   onDragStart={(e) => e.preventDefault()}
-                  className="block h-full w-full overflow-hidden bg-limestone-soft focus-visible:outline-2 focus-visible:outline-narra focus-visible:outline-offset-4"
+                  className="group block h-full w-full overflow-hidden bg-limestone-soft focus-visible:outline-2 focus-visible:outline-narra focus-visible:outline-offset-4"
                 >
-                  <PreviewImage
-                    src={cat.previewImage}
-                    alt={cat.name}
-                    cropMode={cat.cropMode}
-                    sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 32vw"
-                  />
+                  <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                    <PreviewImage
+                      src={cat.previewImage}
+                      alt={cat.name}
+                      cropMode={cat.cropMode}
+                      sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 32vw"
+                    />
+                  </div>
                 </Link>
               ) : (
                 <button
@@ -227,14 +231,16 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
                   onDragStart={(e) => e.preventDefault()}
                   onClick={() => scrollToSlide(idx, 'smooth')}
                   aria-label={`Focus ${cat.name}`}
-                  className="block h-full w-full overflow-hidden bg-limestone-soft cursor-pointer"
+                  className="group block h-full w-full overflow-hidden bg-limestone-soft cursor-pointer"
                 >
-                  <PreviewImage
-                    src={cat.previewImage}
-                    alt={cat.name}
-                    cropMode={cat.cropMode}
-                    sizes="(max-width: 640px) 60vw, 28vw"
-                  />
+                  <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
+                    <PreviewImage
+                      src={cat.previewImage}
+                      alt={cat.name}
+                      cropMode={cat.cropMode}
+                      sizes="(max-width: 640px) 60vw, 28vw"
+                    />
+                  </div>
                 </button>
               )}
             </div>
@@ -244,13 +250,24 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
 
       {/* Active Slide Caption + View All Products Button */}
       <div className="mx-auto max-w-[520px] pt-6 text-center space-y-2">
-        <h3 className="type-card text-timber">{activeCategory.name}</h3>
-        <p className="text-sm text-ash">{activeCategory.shortNote}</p>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory.slug}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: EASE_SETTLE }}
+            className="space-y-2"
+          >
+            <h3 className="type-card text-timber">{activeCategory.name}</h3>
+            <p className="text-sm text-ash">{activeCategory.shortNote}</p>
+          </motion.div>
+        </AnimatePresence>
 
         <div className="pt-3">
           <Link
             href="/products"
-            className="inline-flex min-h-[48px] items-center justify-center bg-basalt px-7 type-label text-chalk hover:bg-basalt-elev transition-colors"
+            className="btn-primary inline-flex min-h-[48px] items-center justify-center px-7 type-label"
           >
             View all products
           </Link>
@@ -264,17 +281,17 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
             type="button"
             onClick={prev}
             aria-label="Previous category"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline)] text-timber hover:border-timber transition-colors cursor-pointer"
+            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline)] text-timber cursor-pointer"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           </button>
           <button
             type="button"
             onClick={next}
             aria-label="Next category"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline)] text-timber hover:border-timber transition-colors cursor-pointer"
+            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline)] text-timber cursor-pointer"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
 
