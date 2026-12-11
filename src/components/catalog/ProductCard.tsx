@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import type { Product } from '@/types/catalog';
 import { PreviewImage } from '@/components/ui/PreviewImage';
+import { formatPrice } from '@/lib/format';
 
 interface ProductCardProps {
   product: Product;
@@ -82,6 +83,9 @@ export function ProductCard({
         <p className="type-mono text-ash">
           {product.collection}
           {product.dimensions.customizable ? ' · Custom sizing' : ''}
+        </p>
+        <p className="type-mono text-timber">
+          {formatPrice(product.price, product.priceCurrency)}
         </p>
       </div>
     </Link>

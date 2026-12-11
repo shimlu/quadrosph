@@ -2,12 +2,10 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { CATEGORIES } from '@/data/categories';
-import { PRODUCTS } from '@/data/products';
+import { getAllProducts } from '@/lib/productStore';
 import { CategoryProductsClient } from '@/components/catalog/CategoryProductsClient';
 
-export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -33,8 +31,8 @@ export default async function CategoryPage({
   const cat = CATEGORIES.find((c) => c.slug === category);
   if (!cat) notFound();
 
-  const products = PRODUCTS.filter((p) => p.category === cat.slug);
+  const allProducts = await getAllProducts();
+  const products = allProducts.filter((p) => p.category === cat.slug);
 
   return <CategoryProductsClient category={cat} products={products} />;
 }
-

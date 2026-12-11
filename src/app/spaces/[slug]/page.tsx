@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { SPACES } from '@/data/spaces';
-import { PRODUCTS } from '@/data/products';
+import { getAllProducts } from '@/lib/productStore';
 import { PreviewImage } from '@/components/ui/PreviewImage';
 import { OpenFrameDatum } from '@/components/ui/OpenFrameDatum';
 import { ProductCard } from '@/components/catalog/ProductCard';
+
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return SPACES.map((s) => ({ slug: s.slug }));
@@ -32,7 +34,7 @@ export default async function SpaceDetailPage({
   const space = SPACES.find((s) => s.slug === slug);
   if (!space) notFound();
 
-  const pieces = PRODUCTS.filter((p) => space.productSlugs.includes(p.slug));
+  const pieces = (await getAllProducts()).filter((p) => space.productSlugs.includes(p.slug));
 
   return (
     <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-28">

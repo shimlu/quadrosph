@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { CATEGORIES } from '@/data/categories';
-import { PRODUCTS } from '@/data/products';
+import { getAllProducts } from '@/lib/productStore';
 import { PreviewImage } from '@/components/ui/PreviewImage';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Products — 16 Furniture & Joinery Categories',
@@ -25,6 +27,8 @@ export default async function ProductsPage({
     redirect(`/products/category/${sp.category}`);
   }
 
+  const allProducts = await getAllProducts();
+
   return (
     <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-28 sm:pb-32">
       <header className="max-w-3xl pb-10 sm:pb-12 border-b border-[var(--line-hairline)]">
@@ -37,7 +41,7 @@ export default async function ProductsPage({
 
       <div className="pt-10 sm:pt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-7 sm:gap-y-14">
         {CATEGORIES.map((cat) => {
-          const count = PRODUCTS.filter((p) => p.category === cat.slug).length;
+          const count = allProducts.filter((p) => p.category === cat.slug).length;
           return (
             <Link
               key={cat.slug}

@@ -40,6 +40,8 @@ export function SmartHeader() {
 
   const darkSurface = isDarkHero && !pastTop;
 
+  if (pathname.startsWith('/admin')) return null;
+
   return (
     <motion.header
       initial={{ y: -12, opacity: 0 }}

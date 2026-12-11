@@ -73,6 +73,9 @@ export interface Product {
   relatedProducts: string[];
   featured?: boolean;
   isPreviewAsset?: boolean;
+  price?: number;
+  priceCurrency?: string;
+  priceNote?: string;
 }
 
 export interface Space {

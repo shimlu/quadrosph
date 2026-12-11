@@ -5,8 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { CATEGORIES } from '@/data/categories';
-import { PRODUCTS } from '@/data/products';
+import { PRODUCTS as DEFAULT_PRODUCTS } from '@/data/products';
 import { SHOWROOM } from '@/data/showroom';
+import type { Product } from '@/types/catalog';
 import { PreviewImage } from '@/components/ui/PreviewImage';
 import { OpenFrameDatum } from '@/components/ui/OpenFrameDatum';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
@@ -32,7 +33,7 @@ const FEATURED_CATEGORY_SLUGS = [
   'center-tables',
 ];
 
-export function HomeClient() {
+export function HomeClient({ products = DEFAULT_PRODUCTS }: { products?: Product[] }) {
   const heroRef = useRef<HTMLElement>(null);
   const shouldReduce = useReducedMotion();
   const { scrollYProgress: heroScroll } = useScroll({
@@ -41,8 +42,8 @@ export function HomeClient() {
   });
   const heroImageY = useTransform(heroScroll, [0, 1], ['0%', '14%']);
 
-  const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 3);
-  const architecturalProducts = PRODUCTS.filter(
+  const featuredProducts = products.filter((p) => p.featured).slice(0, 3);
+  const architecturalProducts = products.filter(
     (p) =>
       p.category === 'modular-cabinets' ||
       p.category === 'doors' ||

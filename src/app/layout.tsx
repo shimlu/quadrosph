@@ -6,6 +6,7 @@ import { QuoteDrawer } from '@/components/quote/QuoteDrawer';
 import { SmartHeader } from '@/components/layout/SmartHeader';
 import { MobileThumbNav } from '@/components/layout/MobileThumbNav';
 import { Footer } from '@/components/layout/Footer';
+import { SiteFooterWrapper } from '@/components/layout/SiteFooterWrapper';
 
 export const metadata: Metadata = {
   title: {
@@ -36,7 +37,9 @@ export default function RootLayout({
           <QuoteProvider>
             <SmartHeader />
             <main className="flex-1">{children}</main>
-            <Footer />
+            <SiteFooterWrapper>
+              <Footer />
+            </SiteFooterWrapper>
             <MobileThumbNav />
             <QuoteDrawer />
           </QuoteProvider>

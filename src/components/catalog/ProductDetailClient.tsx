@@ -12,6 +12,7 @@ import { PreviewImage } from '@/components/ui/PreviewImage';
 import { DragCarousel } from '@/components/ui/DragCarousel';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { useQuote, MAX_QUOTE_ITEMS } from '@/components/providers/QuoteProvider';
+import { formatPrice } from '@/lib/format';
 
 interface ProductDetailClientProps {
   product: Product;
@@ -241,6 +242,14 @@ export function ProductDetailClient({
               <span>{product.sku}</span>
             </div>
             <h1 className="type-h2 text-timber">{product.name}</h1>
+            <div className="flex flex-wrap items-baseline gap-3 pt-1">
+              <span className="font-serif text-xl sm:text-2xl text-timber">
+                {formatPrice(product.price, product.priceCurrency)}
+              </span>
+              {product.priceNote && (
+                <span className="type-mono text-ash">{product.priceNote}</span>
+              )}
+            </div>
             {designer && (
               <p className="type-mono text-ash">
                 Crafted by{' '}

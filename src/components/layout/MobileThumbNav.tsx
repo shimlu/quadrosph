@@ -47,6 +47,8 @@ export function MobileThumbNav() {
     (pathname.startsWith('/products/') && pathname !== '/products') ||
     (pathname.startsWith('/collections/') && pathname !== '/collections');
 
+  if (pathname.startsWith('/admin')) return null;
+
   return (
     <>
       {/* Thumb-zone bottom navigation pill (mobile only, hidden on PDP where sticky bar takes priority) */}

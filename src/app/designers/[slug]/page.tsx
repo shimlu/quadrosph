@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { DESIGNERS } from '@/data/designers';
-import { PRODUCTS } from '@/data/products';
+import { getAllProducts } from '@/lib/productStore';
 import { PreviewImage } from '@/components/ui/PreviewImage';
 import { ProductCard } from '@/components/catalog/ProductCard';
+
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return DESIGNERS.map((d) => ({ slug: d.slug }));
@@ -31,7 +33,7 @@ export default async function DesignerDetailPage({
   const designer = DESIGNERS.find((d) => d.slug === slug);
   if (!designer) notFound();
 
-  const works = PRODUCTS.filter((p) => designer.productSlugs.includes(p.slug));
+  const works = (await getAllProducts()).filter((p) => designer.productSlugs.includes(p.slug));
 
   return (
     <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-28">
