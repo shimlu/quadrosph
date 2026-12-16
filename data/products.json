@@ -1,1083 +1,651 @@
 [
   {
-    "slug": "dining-table-01",
-    "sku": "MW-DT-01",
-    "name": "Single Slab Dining Table (V-Legs)",
-    "collection": "Dining Tables",
-    "designerSlug": "studio-workshop",
-    "category": "dining-tables",
-    "story": "Milled from a single full-width hardwood slab and anchored on matte powder-coated steel V-legs. Sealed in low-sheen oil.",
+    "slug": "single-slab-live-edge-table",
+    "sku": "QDR-LE-01",
+    "name": "Live Edge Slab Table & Armchair Set",
+    "collection": "Live Edge Tables",
+    "category": "live-edge-tables",
+    "story": "Single-slab live-edge tabletop with natural sapwood border, paired with solid wood trestle legs and sculpted curved armchairs.",
     "materials": [
-      "walnut",
-      "powder-coated-steel"
+      "acacia-live-edge-slab",
+      "warm-walnut-hardwood"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Natural Satin Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/dining-tables.jpg",
-        "swatchHex": "#7D4624",
+        "id": "natural-satin-slab",
+        "name": "Warm Satin Slab & Contrast Sapwood",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#7A4B2A",
         "productImages": [
           {
-            "src": "/images/samples/dining-tables.jpg",
+            "src": "/images/quadros/dining-sets/live-edge-dining-set-curved-armchairs.jpg",
             "cropMode": "clean",
-            "alt": "Single Slab Dining Table (V-Legs)"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/dining-tables.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Live-edge solid wood slab table with curved solid-wood armchairs and cream seat cushions outdoors"
+          },
           {
-            "src": "/images/samples/dining-tables.jpg",
+            "src": "/images/quadros/dining-sets/raw-live-edge-slab-table-workshop.jpg",
             "cropMode": "clean",
-            "alt": "Single Slab Dining Table (V-Legs) in Deep Roast Oil"
+            "alt": "Live-edge timber tabletop showing pale sapwood edge and dark grain in the Quadros workshop"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 260,
-      "d": 105,
-      "h": 76,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 6,
-      "max": 8,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
+    "care": "Dust with a dry cotton cloth. Wipe spills immediately and avoid harsh chemical cleaners.",
     "downloads": [
       {
-        "label": "Specification Sheet (PDF)",
+        "label": "Custom Sizing Guide",
         "format": "PDF",
         "url": null
       }
     ],
     "relatedSpaces": [
-      "corner-glass-residence"
+      "residential-dining-and-bedroom-suite"
     ],
     "relatedProducts": [
-      "dining-set-01",
-      "buffet-cabinet-01",
-      "dining-chair-01"
+      "curved-armchair-dining-set",
+      "fluted-pedestal-dining-set"
     ],
     "featured": true,
-    "isPreviewAsset": true,
-    "price": 10,
-    "priceCurrency": "PHP"
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "dining-set-01",
-    "sku": "MW-DS-01",
-    "name": "Eight-Seater Dining Set",
+    "slug": "curved-armchair-dining-set",
+    "sku": "QDR-DS-01",
+    "name": "Trestle Dining Table & Curved Armchairs",
     "collection": "Dining Sets",
-    "designerSlug": "studio-workshop",
     "category": "dining-sets",
-    "story": "Solid timber dining table paired with sculpted-arm upholstered chairs in warm oatmeal linen.",
+    "story": "Solid hardwood dining table on angled A-frame trestle legs, matched with wrap-around curved armchairs and upholstered seat pads.",
     "materials": [
-      "mahogany",
-      "tempered-glass",
-      "woven-linen"
+      "warm-walnut-hardwood",
+      "velvet-and-boucle-upholstery"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Warm Satin / Oatmeal Linen",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/dining-sets.jpg",
-        "swatchHex": "#6B3E23",
+        "id": "warm-walnut-oatmeal",
+        "name": "Warm Walnut / Oatmeal Cushions",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#5C3824",
         "productImages": [
           {
-            "src": "/images/samples/dining-sets.jpg",
+            "src": "/images/quadros/dining-sets/solid-wood-dining-set-8-seater-indoor.jpg",
             "cropMode": "clean",
-            "alt": "Eight-Seater Dining Set"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/dining-sets.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Eight-seater solid wood dining table with curved armchairs and cream cushions indoors"
+          },
           {
-            "src": "/images/samples/dining-sets.jpg",
+            "src": "/images/quadros/dining-sets/solid-wood-dining-set-8-seater-outdoor.jpg",
             "cropMode": "clean",
-            "alt": "Eight-Seater Dining Set in Deep Roast Oil"
+            "alt": "Eight-seater solid wood dining set photographed outdoors on lawn pavers"
+          },
+          {
+            "src": "/images/quadros/dining-sets/trestle-dining-set-6-seater-garden.jpg",
+            "cropMode": "clean",
+            "alt": "Six-seater solid wood dining table on A-frame trestle base with curved armchairs"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 240,
-      "d": 105,
-      "h": 76,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 6,
-      "max": 8,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
+    "care": "Wipe wood with a dry cloth along the grain. Spot-clean seat cushions with mild upholstery foam.",
+    "downloads": [],
     "relatedSpaces": [
-      "showroom-dining-gallery"
+      "residential-dining-and-bedroom-suite"
     ],
     "relatedProducts": [
-      "bar-chair-01",
-      "buffet-cabinet-01"
+      "single-slab-live-edge-table",
+      "espresso-solid-wood-dining-set"
     ],
     "featured": true,
-    "isPreviewAsset": true
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "dining-chair-01",
-    "sku": "MW-DC-01",
-    "name": "Dining Chair 01",
-    "collection": "Dining Chairs",
-    "designerSlug": "studio-workshop",
-    "category": "dining-chairs",
-    "story": "Tapered solid hardwood frame with angled armrests and padded linen seat.",
+    "slug": "fluted-pedestal-dining-set",
+    "sku": "QDR-DS-02",
+    "name": "Fluted Pedestal Dining Table & Chairs",
+    "collection": "Dining Sets",
+    "category": "dining-sets",
+    "story": "Radius-corner dining top resting on twin fluted cylindrical bases, paired with sculpted pedestal chairs in terracotta weave.",
     "materials": [
-      "mahogany",
-      "woven-linen"
+      "dark-espresso-stain",
+      "velvet-and-boucle-upholstery"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Satin Timber / Oatmeal",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/dining-chairs.jpg",
-        "swatchHex": "#6F4226",
+        "id": "espresso-terracotta",
+        "name": "Deep Espresso & Terracotta Bouclé",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#332924",
         "productImages": [
           {
-            "src": "/images/samples/dining-chairs.jpg",
+            "src": "/images/quadros/dining-sets/fluted-pedestal-dining-set-terracotta.jpg",
             "cropMode": "clean",
-            "alt": "Dining Chair 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/dining-chairs.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Radius-edge dark wood dining table on fluted cylinder pedestals with terracotta upholstered chairs"
+          },
           {
-            "src": "/images/samples/dining-chairs.jpg",
+            "src": "/images/quadros/dining-sets/fluted-pedestal-dining-set-wide.jpg",
             "cropMode": "clean",
-            "alt": "Dining Chair 01 in Deep Roast Oil"
+            "alt": "Wide residential dining room view of fluted pedestal table and terracotta seating"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 54,
-      "d": 54,
-      "h": 82,
-      "seatH": 46,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 4,
-      "max": 6,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
-  },
-  {
-    "slug": "buffet-cabinet-01",
-    "sku": "MW-BC-01",
-    "name": "Glass-Front Buffet Cabinet 01",
-    "collection": "Buffet Cabinets",
-    "designerSlug": "studio-workshop",
-    "category": "buffet-cabinets",
-    "story": "Four-door solid hardwood credenza with upper drawers and clear glass display doors over timber shelves.",
-    "materials": [
-      "walnut",
-      "tempered-glass"
-    ],
-    "finishes": [
-      {
-        "id": "natural-oil",
-        "name": "Warm Satin / Clear Glass",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/buffet-cabinets.jpg",
-        "swatchHex": "#7A4828",
-        "productImages": [
-          {
-            "src": "/images/samples/buffet-cabinets.jpg",
-            "cropMode": "clean",
-            "alt": "Glass-Front Buffet Cabinet 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/buffet-cabinets.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
-          {
-            "src": "/images/samples/buffet-cabinets.jpg",
-            "cropMode": "clean",
-            "alt": "Glass-Front Buffet Cabinet 01 in Deep Roast Oil"
-          }
-        ]
-      }
-    ],
-    "dimensions": {
-      "w": 190,
-      "d": 48,
-      "h": 90,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
+    "care": "Clean tabletop with a dry cloth; vacuum upholstered chairs gently with a soft brush nozzle.",
+    "downloads": [],
     "relatedSpaces": [
-      "showroom-dining-gallery"
+      "residential-dining-and-bedroom-suite"
     ],
-    "relatedProducts": [],
-    "isPreviewAsset": true
+    "relatedProducts": [
+      "curved-armchair-dining-set",
+      "curved-velvet-lounge-sofa"
+    ],
+    "featured": true,
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "bed-frame-01",
-    "sku": "MW-BF-01",
-    "name": "Floating Platform Bed Set",
+    "slug": "espresso-solid-wood-dining-set",
+    "sku": "QDR-DS-03",
+    "name": "Classic Trestle & Parsons Dining Sets",
+    "collection": "Dining Sets",
+    "category": "dining-sets",
+    "story": "Clean-lined solid wood dining tables tailored to six or eight seats, offered with slatted timber or full upholstered chairs.",
+    "materials": [
+      "dark-espresso-stain",
+      "warm-walnut-hardwood"
+    ],
+    "finishes": [
+      {
+        "id": "espresso-slat-chair",
+        "name": "Espresso Finish / Solid Wood Chairs",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#3B342D",
+        "productImages": [
+          {
+            "src": "/images/quadros/dining-sets/espresso-dining-set-6-seater.jpg",
+            "cropMode": "clean",
+            "alt": "Six-seater dark espresso solid wood dining table and matching wood dining chairs"
+          }
+        ]
+      },
+      {
+        "id": "walnut-upholstered-parsons",
+        "name": "Warm Walnut / Grey Upholstered Chairs",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#6F482B",
+        "productImages": [
+          {
+            "src": "/images/quadros/dining-sets/parsons-dining-table-grey-chairs.jpg",
+            "cropMode": "clean",
+            "alt": "Mitered solid wood dining table paired with high-back grey fabric upholstered chairs"
+          }
+        ]
+      }
+    ],
+    "dimensions": {
+      "customizable": true,
+      "note": "Made to your measurements"
+    },
+    "indoorOutdoor": "indoor",
+    "care": "Wipe with a soft dry cloth and use placemats under hot serving dishes.",
+    "downloads": [],
+    "relatedSpaces": [
+      "residential-dining-and-bedroom-suite"
+    ],
+    "relatedProducts": [
+      "curved-armchair-dining-set",
+      "single-slab-live-edge-table"
+    ],
+    "featured": false,
+    "priceNote": "Made to order — message for a free quote"
+  },
+  {
+    "slug": "solid-wood-bunk-bed",
+    "sku": "QDR-BF-01",
+    "name": "Solid Wood Double-Deck Bunk & Single Bed",
     "collection": "Bed Frames",
-    "designerSlug": "studio-workshop",
     "category": "bed-frames",
-    "story": "Cantilevered hardwood platform bed with an integrated full-width headboard and two flush-mounted bedside tables.",
+    "story": "Heavy-post solid wood double-deck bunk bed with integrated vertical ladder, upper guardrails, and matching standalone single bed frame.",
     "materials": [
-      "mahogany"
+      "warm-walnut-hardwood"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Oiled Hardwood",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/bed-frames.jpg",
-        "swatchHex": "#5A321C",
+        "id": "warm-walnut-bunk",
+        "name": "Warm Walnut Satin",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#5C3824",
         "productImages": [
           {
-            "src": "/images/samples/bed-frames.jpg",
+            "src": "/images/quadros/bed-frames/solid-wood-bunk-bed-golden-hour.jpg",
             "cropMode": "clean",
-            "alt": "Floating Platform Bed Set"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/bed-frames.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Solid wood double-deck bunk bed frame with guardrails and ladder outdoors at golden hour"
+          },
           {
-            "src": "/images/samples/bed-frames.jpg",
+            "src": "/images/quadros/bed-frames/solid-wood-single-and-bunk-bed-front.jpg",
             "cropMode": "clean",
-            "alt": "Floating Platform Bed Set in Deep Roast Oil"
+            "alt": "Front view of solid wood bunk bed behind matching single bed frame"
+          },
+          {
+            "src": "/images/quadros/bed-frames/solid-wood-single-and-bunk-bed-end.jpg",
+            "cropMode": "clean",
+            "alt": "End elevation comparing single bed and tall bunk bed slat joinery"
+          },
+          {
+            "src": "/images/quadros/bed-frames/solid-wood-bunk-bed-installed-front.jpg",
+            "cropMode": "clean",
+            "alt": "Solid wood bunk bed installed indoors with upper and lower mattresses"
+          },
+          {
+            "src": "/images/quadros/bed-frames/solid-wood-bunk-bed-installed-side.jpg",
+            "cropMode": "clean",
+            "alt": "Installed double-deck solid wood bunk bed showing ladder side and room fit"
+          },
+          {
+            "src": "/images/quadros/bed-frames/solid-wood-bunk-bed-detail.jpg",
+            "cropMode": "clean",
+            "alt": "Detail of ladder mortises and upper guardrail joinery on solid wood bunk bed"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 310,
-      "d": 225,
-      "h": 105,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
+    "care": "Dust frame rails regularly and check ladder fasteners periodically.",
+    "downloads": [],
     "relatedSpaces": [
-      "warm-plaster-suite"
+      "residential-dining-and-bedroom-suite"
     ],
-    "relatedProducts": [],
+    "relatedProducts": [
+      "storage-headboard-platform-bed"
+    ],
     "featured": true,
-    "isPreviewAsset": true
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "bar-chair-01",
-    "sku": "MW-BR-01",
-    "name": "Bar Chair 01",
-    "collection": "Bar Chairs",
-    "designerSlug": "studio-workshop",
-    "category": "bar-chairs",
-    "story": "Counter and bar stool featuring sculpted solid hardwood armrests and charcoal woven upholstery.",
+    "slug": "storage-headboard-platform-bed",
+    "sku": "QDR-BF-02",
+    "name": "Storage Headboard Platform Bed",
+    "collection": "Bed Frames",
+    "category": "bed-frames",
+    "story": "Flush-slatted solid wood platform bed featuring partitioned headboard cabinets, open cubby shelves, and deep perimeter side rails.",
     "materials": [
-      "mahogany",
-      "woven-linen"
+      "warm-walnut-hardwood"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Timber / Charcoal Weave",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/bar-chairs.jpg",
-        "swatchHex": "#4A4947",
+        "id": "warm-walnut-storage",
+        "name": "Warm Walnut Satin",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#633F28",
         "productImages": [
           {
-            "src": "/images/samples/bar-chairs.jpg",
+            "src": "/images/quadros/bed-frames/storage-headboard-platform-bed-slats.jpg",
             "cropMode": "clean",
-            "alt": "Bar Chair 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/bar-chairs.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Platform bed with built-in headboard cubbies and full solid wood deck slats in bedroom"
+          },
           {
-            "src": "/images/samples/bar-chairs.jpg",
+            "src": "/images/quadros/bed-frames/storage-headboard-platform-bed-dressed.jpg",
             "cropMode": "clean",
-            "alt": "Bar Chair 01 in Deep Roast Oil"
+            "alt": "Storage headboard platform bed fitted with mattress beside sliding glass closet doors"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 54,
-      "d": 52,
-      "h": 98,
-      "seatH": 74,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 4,
-      "max": 6,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
+    "care": "Wipe headboard shelves and platform rails with a dry microfiber cloth.",
+    "downloads": [],
     "relatedSpaces": [
-      "showroom-dining-gallery"
+      "residential-dining-and-bedroom-suite"
     ],
-    "relatedProducts": [],
-    "isPreviewAsset": true
+    "relatedProducts": [
+      "solid-wood-bunk-bed"
+    ],
+    "featured": true,
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "coffee-table-set-01",
-    "sku": "MW-CT-01",
-    "name": "Coffee Table & Accent Chair Set 01",
-    "collection": "Coffee Table Sets",
-    "designerSlug": "studio-workshop",
-    "category": "coffee-table-sets",
-    "story": "Pair of deep lounge armchairs framed in curved, vertical-slatted hardwood ribs with a matching timber side table.",
+    "slug": "carved-fluted-arch-double-doors",
+    "sku": "QDR-DJ-01",
+    "name": "Carved Fluted Arch Double Doors",
+    "collection": "Doors & Jambs",
+    "category": "doors-and-jambs",
+    "story": "Architectural double door panels carved with opposing curved fluted reliefs and recessed geometric linework, custom-milled to your doorway.",
     "materials": [
-      "walnut",
-      "woven-linen"
+      "blonde-natural-panel"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Satin Timber / Oatmeal Linen",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/coffee-table-sets.jpg",
-        "swatchHex": "#B8ADA0",
+        "id": "raw-sculpted-wood",
+        "name": "Raw Carved / Custom Stain Ready",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#A78B6F",
         "productImages": [
           {
-            "src": "/images/samples/coffee-table-sets.jpg",
+            "src": "/images/quadros/panel-doors/carved-fluted-arch-double-doors.jpg",
             "cropMode": "clean",
-            "alt": "Coffee Table & Accent Chair Set 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/coffee-table-sets.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Pair of carved wooden double doors with opposing curved fluted arcs in sunlight"
+          },
           {
-            "src": "/images/samples/coffee-table-sets.jpg",
+            "src": "/images/quadros/panel-doors/carved-fluted-arch-doors-site.jpg",
             "cropMode": "clean",
-            "alt": "Coffee Table & Accent Chair Set 01 in Deep Roast Oil"
+            "alt": "Carved fluted double door slabs staged on site before jamb installation"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 86,
-      "d": 84,
-      "h": 78,
-      "seatH": 43,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
+    "care": "Dust fluted grooves gently with a soft dry brush; finish options tailored to indoor or sheltered entry.",
+    "downloads": [],
     "relatedSpaces": [
-      "warm-plaster-suite"
+      "storefront-pivot-door-fitout"
     ],
-    "relatedProducts": [],
-    "isPreviewAsset": true
+    "relatedProducts": [
+      "pivot-panel-entry-door",
+      "raised-panel-double-doors"
+    ],
+    "featured": true,
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "accent-chair-01",
-    "sku": "MW-AC-01",
-    "name": "Slatted Accent Chair",
-    "collection": "Accent Chairs",
-    "designerSlug": "studio-workshop",
-    "category": "accent-chairs",
-    "story": "Standalone armchair wrapping a deep linen cushion inside a slatted solid timber frame.",
+    "slug": "pivot-panel-entry-door",
+    "sku": "QDR-DJ-02",
+    "name": "Architectural Pivot & Slatted Entry Door",
+    "collection": "Doors & Jambs",
+    "category": "doors-and-jambs",
+    "story": "Oversized solid wood entry door systems built for pivot hardware or heavy hinges—choose horizontal grooved panels or full vertical slats.",
     "materials": [
-      "walnut",
-      "woven-linen"
+      "warm-walnut-hardwood",
+      "matte-black-steel-hardware"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Satin Timber / Sand Linen",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/accent-chairs.jpg",
-        "swatchHex": "#7D4624",
+        "id": "horizontal-grooved-pivot",
+        "name": "Horizontal Grooved Storefront Pivot",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#8E5A31",
         "productImages": [
           {
-            "src": "/images/samples/accent-chairs.jpg",
+            "src": "/images/quadros/panel-doors/pivot-panel-door-storefront.jpg",
             "cropMode": "clean",
-            "alt": "Slatted Accent Chair"
+            "objectPosition": "58% 42%",
+            "alt": "Horizontal-grooved timber pivot entry door installed within a black steel glass storefront"
           }
         ]
       },
       {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/accent-chairs.jpg",
-        "swatchHex": "#3B2316",
+        "id": "vertical-slat-black-pull",
+        "name": "Vertical Slatted Leaf & Matte Black Pull",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#7A482B",
         "productImages": [
           {
-            "src": "/images/samples/accent-chairs.jpg",
+            "src": "/images/quadros/panel-doors/fluted-slat-pivot-door-black-pull.jpg",
             "cropMode": "clean",
-            "alt": "Slatted Accent Chair in Deep Roast Oil"
+            "alt": "Vertical slatted solid timber pivot door fitted with a full-length matte black pull bar in workshop"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 84,
-      "d": 82,
-      "h": 76,
-      "seatH": 42,
-      "customizable": true
+      "customizable": true,
+      "note": "Made to your measurements"
     },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
-  },
-  {
-    "slug": "center-table-01",
-    "sku": "MW-CN-01",
-    "name": "Center Table 01",
-    "collection": "Center Tables",
-    "designerSlug": "studio-workshop",
-    "category": "center-tables",
-    "story": "Low-slung living room center table cut from thick-section hardwood with clean chamfered edges.",
-    "materials": [
-      "walnut"
-    ],
-    "finishes": [
-      {
-        "id": "natural-oil",
-        "name": "Natural Satin Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/center-tables.jpg",
-        "swatchHex": "#7D4624",
-        "productImages": [
-          {
-            "src": "/images/samples/center-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Center Table 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/center-tables.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
-          {
-            "src": "/images/samples/center-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Center Table 01 in Deep Roast Oil"
-          }
-        ]
-      }
-    ],
-    "dimensions": {
-      "w": 130,
-      "d": 75,
-      "h": 38,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
-  },
-  {
-    "slug": "side-table-01",
-    "sku": "MW-ST-01",
-    "name": "Side Table 01",
-    "collection": "Side Tables",
-    "designerSlug": "studio-workshop",
-    "category": "side-tables",
-    "story": "Compact solid hardwood side table proportioned for lounge chairs or sofas.",
-    "materials": [
-      "mahogany"
-    ],
-    "finishes": [
-      {
-        "id": "natural-oil",
-        "name": "Satin Timber",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/side-tables.jpg",
-        "swatchHex": "#5A321C",
-        "productImages": [
-          {
-            "src": "/images/samples/side-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Side Table 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/side-tables.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
-          {
-            "src": "/images/samples/side-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Side Table 01 in Deep Roast Oil"
-          }
-        ]
-      }
-    ],
-    "dimensions": {
-      "w": 48,
-      "d": 48,
-      "h": 55,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 3,
-      "max": 5,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
-  },
-  {
-    "slug": "hallway-console-01",
-    "sku": "MW-HC-01",
-    "name": "Hallway Console Table 01",
-    "collection": "Hallway Console Tables",
-    "designerSlug": "studio-workshop",
-    "category": "hallway-console-tables",
-    "story": "Three-drawer solid hardwood entry console resting on twin lathe-turned balusters and a bullnose lower plinth.",
-    "materials": [
-      "walnut"
-    ],
-    "finishes": [
-      {
-        "id": "natural-oil",
-        "name": "Amber Satin Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/hallway-console-tables.jpg",
-        "swatchHex": "#8E5329",
-        "productImages": [
-          {
-            "src": "/images/samples/hallway-console-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Hallway Console Table 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/hallway-console-tables.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
-          {
-            "src": "/images/samples/hallway-console-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Hallway Console Table 01 in Deep Roast Oil"
-          }
-        ]
-      }
-    ],
-    "dimensions": {
-      "w": 160,
-      "d": 42,
-      "h": 82,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
-  },
-  {
-    "slug": "tv-console-01",
-    "sku": "MW-TV-01",
-    "name": "TV Console Table 01",
-    "collection": "TV Console Tables",
-    "designerSlug": "studio-workshop",
-    "category": "tv-console-tables",
-    "story": "Low-profile media console with continuous grain-matched drawer fronts and concealed cable routing.",
-    "materials": [
-      "mahogany"
-    ],
-    "finishes": [
-      {
-        "id": "natural-oil",
-        "name": "Oiled Hardwood",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/tv-console-tables.jpg",
-        "swatchHex": "#5A321C",
-        "productImages": [
-          {
-            "src": "/images/samples/tv-console-tables.jpg",
-            "cropMode": "clean",
-            "alt": "TV Console Table 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/tv-console-tables.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
-          {
-            "src": "/images/samples/tv-console-tables.jpg",
-            "cropMode": "clean",
-            "alt": "TV Console Table 01 in Deep Roast Oil"
-          }
-        ]
-      }
-    ],
-    "dimensions": {
-      "w": 210,
-      "d": 45,
-      "h": 52,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
-  },
-  {
-    "slug": "office-table-01",
-    "sku": "MW-OT-01",
-    "name": "Office Table 01",
-    "collection": "Office Tables",
-    "designerSlug": "studio-workshop",
-    "category": "office-tables",
-    "story": "Generous solid-wood worktable with integrated drawers for residential studies or executive rooms.",
-    "materials": [
-      "walnut"
-    ],
-    "finishes": [
-      {
-        "id": "natural-oil",
-        "name": "Satin Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/office-tables.jpg",
-        "swatchHex": "#7D4624",
-        "productImages": [
-          {
-            "src": "/images/samples/office-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Office Table 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/office-tables.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
-          {
-            "src": "/images/samples/office-tables.jpg",
-            "cropMode": "clean",
-            "alt": "Office Table 01 in Deep Roast Oil"
-          }
-        ]
-      }
-    ],
-    "dimensions": {
-      "w": 180,
-      "d": 80,
-      "h": 75,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
-  },
-  {
-    "slug": "modular-cabinet-01",
-    "sku": "MW-MC-01",
-    "name": "Modular Cabinet 01",
-    "collection": "Modular Cabinets",
-    "designerSlug": "studio-workshop",
-    "category": "modular-cabinets",
-    "story": "Site-measured floor-to-ceiling timber shelving, recessed media bay, and lower panel cabinetry.",
-    "materials": [
-      "mahogany"
-    ],
-    "finishes": [
-      {
-        "id": "natural-oil",
-        "name": "Satin Hardwood",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/modular-cabinets.jpg",
-        "swatchHex": "#5A321C",
-        "productImages": [
-          {
-            "src": "/images/samples/modular-cabinets.jpg",
-            "cropMode": "clean",
-            "alt": "Modular Cabinet 01"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/modular-cabinets.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
-          {
-            "src": "/images/samples/modular-cabinets.jpg",
-            "cropMode": "clean",
-            "alt": "Modular Cabinet 01 in Deep Roast Oil"
-          }
-        ]
-      }
-    ],
-    "dimensions": {
-      "w": 360,
-      "d": 55,
-      "h": 270,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 8,
-      "max": 12,
-      "unit": "weeks"
-    },
-    "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
-    ],
+    "indoorOutdoor": "covered-outdoor",
+    "care": "Wipe wood panels and matte black pull bar with a clean damp cloth; keep pivot track clear.",
+    "downloads": [],
     "relatedSpaces": [
-      "corner-glass-residence"
+      "storefront-pivot-door-fitout"
     ],
-    "relatedProducts": [],
-    "isPreviewAsset": true
+    "relatedProducts": [
+      "carved-fluted-arch-double-doors",
+      "raised-panel-double-doors"
+    ],
+    "featured": true,
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "sofa-set-01",
-    "sku": "MW-SF-01",
-    "name": "Solid Wood Sofa Set",
-    "collection": "Sofa Sets",
-    "designerSlug": "studio-workshop",
-    "category": "sofa-sets",
-    "story": "Three-seater solid hardwood sofa frame with deep removable linen cushions.",
+    "slug": "raised-panel-double-doors",
+    "sku": "QDR-DJ-03",
+    "name": "Three-Panel Double Doors & Solid Jambs",
+    "collection": "Doors & Jambs",
+    "category": "doors-and-jambs",
+    "story": "Classic three-tier raised-panel double doors delivered complete with solid wood jambs, molded casing, and hardware mortising.",
     "materials": [
-      "walnut",
-      "woven-linen"
+      "blonde-natural-panel"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Satin Timber / Oatmeal Linen",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/sofa-sets.jpg",
-        "swatchHex": "#B8ADA0",
+        "id": "blonde-satin-finish",
+        "name": "Natural Blonde Satin",
+        "materialGroup": "Solid Wood",
+        "swatchHex": "#B89456",
         "productImages": [
           {
-            "src": "/images/samples/sofa-sets.jpg",
+            "src": "/images/quadros/panel-doors/blonde-raised-panel-double-doors-installed.jpg",
             "cropMode": "clean",
-            "alt": "Solid Wood Sofa Set"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/sofa-sets.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Installed blonde solid wood three-panel double doors with brass lever lockset"
+          },
           {
-            "src": "/images/samples/sofa-sets.jpg",
+            "src": "/images/quadros/panel-doors/blonde-raised-panel-double-doors-front.jpg",
             "cropMode": "clean",
-            "alt": "Solid Wood Sofa Set in Deep Roast Oil"
+            "alt": "Matched pair of freshly coated raised-panel solid wood doors in the Quadros workshop"
+          },
+          {
+            "src": "/images/quadros/panel-doors/blonde-raised-panel-double-doors-angle.jpg",
+            "cropMode": "clean",
+            "alt": "Angled workshop view showing recessed panel molding depth on double doors"
+          },
+          {
+            "src": "/images/quadros/panel-doors/blonde-raised-panel-double-doors-evening.jpg",
+            "cropMode": "clean",
+            "alt": "Installed double doors swung partially open showing solid jamb framing"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 220,
-      "d": 90,
-      "h": 78,
-      "seatH": 42,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
-      {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
-      }
+    "care": "Dust panel edges with a soft cloth and wipe brass hardware dry after cleaning.",
+    "downloads": [],
+    "relatedSpaces": [
+      "residential-dining-and-bedroom-suite"
     ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
+    "relatedProducts": [
+      "carved-fluted-arch-double-doors",
+      "pivot-panel-entry-door"
+    ],
+    "featured": false,
+    "priceNote": "Made to order — message for a free quote"
   },
   {
-    "slug": "solid-wood-door-01",
-    "sku": "MW-DR-01",
-    "name": "Solid Wood Door",
-    "collection": "Doors",
-    "designerSlug": "studio-workshop",
-    "category": "doors",
-    "story": "Solid-stave hardwood interior and main entry doors with matching jambs.",
+    "slug": "curved-velvet-lounge-sofa",
+    "sku": "QDR-UP-01",
+    "name": "Serpentine Three-Tier Velvet Sofa",
+    "collection": "Upholstery",
+    "category": "upholstery",
+    "story": "Custom-curved commercial and living room banquette built on a solid hardwood frame with stacked three-tier plush velvet cushioning.",
     "materials": [
-      "walnut",
-      "mahogany"
+      "velvet-and-boucle-upholstery",
+      "warm-walnut-hardwood"
     ],
     "finishes": [
       {
-        "id": "natural-oil",
-        "name": "Satin Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/doors.jpg",
-        "swatchHex": "#7D4624",
+        "id": "blush-velvet",
+        "name": "Blush Rose Velvet",
+        "materialGroup": "Upholstery",
+        "swatchHex": "#C7A9A7",
         "productImages": [
           {
-            "src": "/images/samples/doors.jpg",
+            "src": "/images/quadros/upholstery/curved-velvet-lounge-sofa.jpg",
             "cropMode": "clean",
-            "alt": "Solid Wood Door"
-          }
-        ]
-      },
-      {
-        "id": "dark-roast",
-        "name": "Deep Roast Oil",
-        "materialGroup": "Timber",
-        "swatchImage": "/images/samples/doors.jpg",
-        "swatchHex": "#3B2316",
-        "productImages": [
+            "alt": "Serpentine three-tier blush velvet lounge sofa with matching throw pillows in commercial salon"
+          },
           {
-            "src": "/images/samples/doors.jpg",
+            "src": "/images/quadros/upholstery/curved-velvet-lounge-sofa-right.jpg",
             "cropMode": "clean",
-            "alt": "Solid Wood Door in Deep Roast Oil"
+            "alt": "Right chaise curve of three-tier velvet sofa showing smooth upholstery piping"
+          },
+          {
+            "src": "/images/quadros/upholstery/curved-velvet-lounge-sofa-left.jpg",
+            "cropMode": "clean",
+            "alt": "Left curve view of blush velvet lounge sofa beside backlit wall mirror"
+          },
+          {
+            "src": "/images/quadros/upholstery/curved-velvet-lounge-sofa-detail.jpg",
+            "cropMode": "clean",
+            "alt": "Close-up of stacked three-tier velvet upholstery curve and backrest stitching"
+          },
+          {
+            "src": "/images/quadros/upholstery/custom-sofa-hardwood-frame-workshop.jpg",
+            "cropMode": "clean",
+            "alt": "Custom curved solid hardwood sofa frame under construction before foam and fabric"
           }
         ]
       }
     ],
     "dimensions": {
-      "w": 90,
-      "d": 4.5,
-      "h": 210,
-      "customizable": true
-    },
-    "leadTime": {
-      "min": 5,
-      "max": 7,
-      "unit": "weeks"
+      "customizable": true,
+      "note": "Made to your measurements"
     },
     "indoorOutdoor": "indoor",
-    "care": "Wipe with a dry cotton cloth. Avoid standing moisture.",
-    "downloads": [
+    "care": "Brush velvet pile lightly and spot-clean spills using mild upholstery cleaner.",
+    "downloads": [],
+    "relatedSpaces": [
+      "commercial-lounge-upholstery"
+    ],
+    "relatedProducts": [
+      "grid-tufted-l-sectional-sofa",
+      "boucle-channel-lounge-chair"
+    ],
+    "featured": true,
+    "priceNote": "Made to order — message for a free quote"
+  },
+  {
+    "slug": "grid-tufted-l-sectional-sofa",
+    "sku": "QDR-UP-02",
+    "name": "Grid-Tufted Sectional & Bolster Daybed",
+    "collection": "Upholstery",
+    "category": "upholstery",
+    "story": "Modular channel-grid L-sectional with wide chaise lounge and companion bolster-arm daybed, tailored to fit living rooms or suites.",
+    "materials": [
+      "velvet-and-boucle-upholstery"
+    ],
+    "finishes": [
       {
-        "label": "Specification Sheet (PDF)",
-        "format": "PDF",
-        "url": null
+        "id": "oatmeal-grid-sectional",
+        "name": "Oatmeal Grid-Tufted Weave",
+        "materialGroup": "Upholstery",
+        "swatchHex": "#CFCBC2",
+        "productImages": [
+          {
+            "src": "/images/quadros/upholstery/grid-tufted-l-sectional-sofa.jpg",
+            "cropMode": "clean",
+            "alt": "Channel and grid-tufted L-shaped sectional sofa with deep left chaise lounge"
+          }
+        ]
+      },
+      {
+        "id": "ivory-bolster-daybed",
+        "name": "Ivory Woven Bolster Daybed",
+        "materialGroup": "Upholstery",
+        "swatchHex": "#DFDBD0",
+        "productImages": [
+          {
+            "src": "/images/quadros/upholstery/bolster-daybed-bench-wrapped.jpg",
+            "cropMode": "clean",
+            "alt": "Upholstered ivory daybed bench with rounded cylinder bolsters wrapped for delivery"
+          }
+        ]
       }
     ],
-    "relatedSpaces": [],
-    "relatedProducts": [],
-    "isPreviewAsset": true
+    "dimensions": {
+      "customizable": true,
+      "note": "Made to your measurements"
+    },
+    "indoorOutdoor": "indoor",
+    "care": "Vacuum crevices weekly using a soft brush attachment.",
+    "downloads": [],
+    "relatedSpaces": [
+      "commercial-lounge-upholstery"
+    ],
+    "relatedProducts": [
+      "curved-velvet-lounge-sofa",
+      "boucle-channel-lounge-chair"
+    ],
+    "featured": true,
+    "priceNote": "Made to order — message for a free quote"
+  },
+  {
+    "slug": "boucle-channel-lounge-chair",
+    "sku": "QDR-UP-03",
+    "name": "Sculpted Channel Bouclé Accent Chair",
+    "collection": "Upholstery",
+    "category": "upholstery",
+    "story": "Low-slung round barrel chair wrapped in ribbed upholstery channels with a deep inset seat cushion and matching throw pillow.",
+    "materials": [
+      "velvet-and-boucle-upholstery"
+    ],
+    "finishes": [
+      {
+        "id": "warm-ivory-boucle",
+        "name": "Warm Ivory Bouclé",
+        "materialGroup": "Upholstery",
+        "swatchHex": "#D8D3C9",
+        "productImages": [
+          {
+            "src": "/images/quadros/upholstery/boucle-channel-lounge-chair-closeup.jpg",
+            "cropMode": "clean",
+            "alt": "Close-up of channel-ribbed ivory bouclé barrel accent chair with matching square pillow"
+          },
+          {
+            "src": "/images/quadros/upholstery/boucle-channel-lounge-chair-living-room.jpg",
+            "cropMode": "clean",
+            "alt": "Ivory bouclé barrel lounge chair styled in a sunlit corner beside a black sectional sofa"
+          }
+        ]
+      }
+    ],
+    "dimensions": {
+      "customizable": true,
+      "note": "Made to your measurements"
+    },
+    "indoorOutdoor": "indoor",
+    "care": "Blot spills gently without rubbing; vacuum bouclé texture with low suction.",
+    "downloads": [],
+    "relatedSpaces": [
+      "commercial-lounge-upholstery"
+    ],
+    "relatedProducts": [
+      "curved-velvet-lounge-sofa",
+      "grid-tufted-l-sectional-sofa"
+    ],
+    "featured": false,
+    "priceNote": "Made to order — message for a free quote"
   }
 ]

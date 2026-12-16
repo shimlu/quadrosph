@@ -9,12 +9,6 @@ interface DragCarouselProps {
   className?: string;
 }
 
-/**
- * Gesture-first horizontal carousel:
- * - Mobile: native scroll-snap-type: x mandatory with momentum
- * - Desktop: pointer drag-to-scroll + keyboard arrow support
- * - Visual indicator: 1px hairline progress bar (no dots, no autoplay)
- */
 export function DragCarousel({
   children,
   ariaLabel,
@@ -93,8 +87,8 @@ export function DragCarousel({
     }
   };
 
-  const trackBg = theme === 'dark' ? 'bg-[rgba(244,242,237,0.16)]' : 'bg-[rgba(30,25,22,0.12)]';
-  const fillBg = theme === 'dark' ? 'bg-narra-dark' : 'bg-narra';
+  const trackBg = theme === 'dark' ? 'bg-[var(--q-line-dark)]' : 'bg-[var(--q-line)]';
+  const fillBg = theme === 'dark' ? 'bg-grain-light' : 'bg-grain';
 
   return (
     <div className={className}>
@@ -119,7 +113,6 @@ export function DragCarousel({
         {children}
       </div>
 
-      {/* 1px hairline progress track */}
       <div className={`relative h-px w-full ${trackBg}`} aria-hidden="true">
         <div
           className={`absolute top-0 left-0 h-px transition-all duration-150 ${fillBg}`}

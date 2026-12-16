@@ -3,12 +3,11 @@ import type { Metadata } from 'next';
 import { CommissionClient } from '@/components/commission/CommissionClient';
 
 export const metadata: Metadata = {
-  title: 'Bespoke Commission',
+  title: 'Custom Order — Free Consult & Quote',
   description:
-    'Commission custom-sized dining slabs, modular wall cabinetry, and solid architectural doors.',
+    'Send your custom furniture measurements, room type, and wood preference to QUADROS for a free consult and quote.',
 };
 
 export default function CommissionPage() {
   return <CommissionClient />;
 }
-

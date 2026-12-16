@@ -3,12 +3,11 @@ import type { Metadata } from 'next';
 import { ShowroomClient } from '@/components/showroom/ShowroomClient';
 
 export const metadata: Metadata = {
-  title: 'Showroom',
+  title: 'Visit & Contact',
   description:
-    'Visit the showroom to inspect solid hardwood slabs, joinery, and finish samples in daylight.',
+    'Contact QUADROS Woodworks & Custom Furniture on Messenger, Viber, Instagram, TikTok, or email for a free consult and quote.',
 };
 
 export default function ShowroomPage() {
   return <ShowroomClient />;
 }
-

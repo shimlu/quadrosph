@@ -8,7 +8,7 @@ import type { Product } from '@/types/catalog';
 function normalizeProductPayload(input: Partial<Product>): Product {
   const name = (input.name ?? '').trim();
   const sku = (input.sku ?? '').trim();
-  const category = input.category ?? 'dining-tables';
+  const category = input.category ?? 'dining-sets';
   const catName =
     CATEGORIES.find((c) => c.slug === category)?.name ?? 'Custom Collection';
 
@@ -22,56 +22,60 @@ function normalizeProductPayload(input: Partial<Product>): Product {
       ? input.finishes
       : [
           {
-            id: 'natural-oil',
-            name: 'Natural Satin Oil',
-            materialGroup: 'Timber' as const,
-            swatchImage: '/images/samples/dining-tables.jpg',
-            swatchHex: '#7D4624',
+            id: 'warm-walnut-satin',
+            name: 'Warm Walnut Satin',
+            materialGroup: 'Solid Wood' as const,
+            swatchImage: '/images/quadros/dining-sets/solid-wood-dining-set-8-seater-indoor.jpg',
+            swatchHex: '#5C3824',
             productImages: [
               {
-                src: '/images/samples/dining-tables.jpg',
+                src: '/images/quadros/dining-sets/solid-wood-dining-set-8-seater-indoor.jpg',
                 cropMode: 'clean' as const,
-                alt: name || 'Hardwood piece',
+                alt: name || 'Custom solid wood piece by QUADROS',
               },
             ],
           },
         ];
+
+  const leadMin = Number(input.leadTime?.min);
+  const leadMax = Number(input.leadTime?.max);
 
   return {
     slug: slugifyProduct(input.slug || name || sku),
     sku,
     name,
     collection: (input.collection ?? '').trim() || catName,
-    designerSlug: (input.designerSlug ?? '').trim() || 'studio-workshop',
     category,
-    story: (input.story ?? '').trim() || 'Handcrafted solid hardwood piece.',
-    materials: Array.isArray(input.materials) ? input.materials : ['mahogany'],
+    story: (input.story ?? '').trim() || 'Made-to-order solid wood and custom joinery piece.',
+    materials: Array.isArray(input.materials) ? input.materials : ['warm-walnut-hardwood'],
     finishes,
     dimensions: {
-      w: Number(input.dimensions?.w) || 120,
-      d: Number(input.dimensions?.d) || 60,
-      h: Number(input.dimensions?.h) || 75,
+      ...(input.dimensions?.w ? { w: Number(input.dimensions.w) } : {}),
+      ...(input.dimensions?.d ? { d: Number(input.dimensions.d) } : {}),
+      ...(input.dimensions?.h ? { h: Number(input.dimensions.h) } : {}),
       ...(input.dimensions?.seatH ? { seatH: Number(input.dimensions.seatH) } : {}),
       customizable: input.dimensions?.customizable ?? true,
+      ...(input.dimensions?.note?.trim() ? { note: input.dimensions.note.trim() } : { note: 'Made to your measurements' }),
     },
     ...(input.weightKg ? { weightKg: Number(input.weightKg) } : {}),
-    leadTime: {
-      min: Number(input.leadTime?.min) || 5,
-      max: Number(input.leadTime?.max) || 7,
-      unit: 'weeks',
-    },
+    ...(Number.isFinite(leadMin) && leadMin > 0 && Number.isFinite(leadMax) && leadMax > 0
+      ? {
+          leadTime: {
+            min: leadMin,
+            max: leadMax,
+            unit: 'weeks' as const,
+          },
+        }
+      : {}),
     indoorOutdoor: input.indoorOutdoor === 'covered-outdoor' ? 'covered-outdoor' : 'indoor',
     care: (input.care ?? '').trim() || 'Wipe with a dry cotton cloth. Avoid standing moisture.',
-    downloads:
-      Array.isArray(input.downloads) && input.downloads.length > 0
-        ? input.downloads
-        : [{ label: 'Specification Sheet (PDF)', format: 'PDF', url: null }],
+    downloads: Array.isArray(input.downloads) ? input.downloads : [],
     relatedSpaces: Array.isArray(input.relatedSpaces) ? input.relatedSpaces : [],
     relatedProducts: Array.isArray(input.relatedProducts) ? input.relatedProducts : [],
     featured: Boolean(input.featured),
     isPreviewAsset: input.isPreviewAsset ?? false,
     ...(priceNum !== undefined ? { price: priceNum, priceCurrency: input.priceCurrency || 'PHP' } : {}),
-    ...(input.priceNote?.trim() ? { priceNote: input.priceNote.trim() } : {}),
+    priceNote: input.priceNote?.trim() || 'Made to order — message for a free quote',
   };
 }
 
@@ -105,4 +109,3 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Failed to create product' }, { status: 400 });
   }
 }
-

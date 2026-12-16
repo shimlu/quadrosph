@@ -17,7 +17,7 @@ export async function generateMetadata({
   if (!cat) return { title: 'Category Not Found' };
 
   return {
-    title: `${cat.name} — Products`,
+    title: `${cat.name} — Furniture`,
     description: cat.shortNote,
   };
 }

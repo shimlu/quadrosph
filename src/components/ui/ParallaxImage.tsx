@@ -9,7 +9,7 @@ interface ParallaxImageProps {
 }
 
 /**
- * Image-only clipped parallax (max +/- 7% vertical translate).
+ * Image-only clipped parallax (max +/- 6% vertical translate).
  * Never applied to text. Disabled under prefers-reduced-motion.
  */
 export function ParallaxImage({ children, className = '' }: ParallaxImageProps) {

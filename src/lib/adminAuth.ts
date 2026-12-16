@@ -1,25 +1,29 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 
-export const ADMIN_COOKIE_NAME = 'mw_admin_session';
-export const DEFAULT_ADMIN_PASSWORD = 'meridian-admin';
-const SESSION_PAYLOAD = 'admin:v1';
+export const ADMIN_COOKIE_NAME = 'quadros_admin_session';
+const SESSION_PAYLOAD = 'quadros-admin:v1';
 
-export function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD;
+export function getAdminPassword(): string | null {
+  const pwd = process.env.ADMIN_PASSWORD?.trim();
+  return pwd ? pwd : null;
 }
 
-export function isUsingDefaultPassword(): boolean {
-  return !process.env.ADMIN_PASSWORD;
+export function isAdminConfigured(): boolean {
+  return getAdminPassword() !== null;
 }
 
-function getSecret(): string {
-  return process.env.ADMIN_SESSION_SECRET || getAdminPassword();
+function getSecret(): string | null {
+  const pwd = getAdminPassword();
+  if (!pwd) return null;
+  return process.env.ADMIN_SESSION_SECRET?.trim() || pwd;
 }
 
-export function signSessionToken(): string {
+export function signSessionToken(): string | null {
+  const secret = getSecret();
+  if (!secret) return null;
   const sig = crypto
-    .createHmac('sha256', getSecret())
+    .createHmac('sha256', secret)
     .update(SESSION_PAYLOAD)
     .digest('hex');
   return `${SESSION_PAYLOAD}.${sig}`;
@@ -28,6 +32,7 @@ export function signSessionToken(): string {
 export function verifySessionToken(token?: string): boolean {
   if (!token) return false;
   const expected = signSessionToken();
+  if (!expected) return false;
   const a = Buffer.from(token);
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;
@@ -39,4 +44,3 @@ export async function isAdminAuthenticated(): Promise<boolean> {
   const token = store.get(ADMIN_COOKIE_NAME)?.value;
   return verifySessionToken(token);
 }
-

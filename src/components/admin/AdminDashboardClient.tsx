@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import type { Product } from '@/types/catalog';
 import { CATEGORIES } from '@/data/categories';
-import { StudioMark } from '@/components/brand/StudioMark';
+import { QuadrosMark } from '@/components/brand/QuadrosMark';
 import { PreviewImage } from '@/components/ui/PreviewImage';
 import { formatPrice } from '@/lib/format';
 import { ProductFormModal } from '@/components/admin/ProductFormModal';
@@ -28,13 +28,13 @@ import { EASE_SETTLE } from '@/components/ui/MotionPrimitives';
 
 interface AdminDashboardClientProps {
   initialAuthenticated: boolean;
-  usingDefaultPassword: boolean;
+  adminConfigured: boolean;
   initialProducts: Product[];
 }
 
 export function AdminDashboardClient({
   initialAuthenticated,
-  usingDefaultPassword,
+  adminConfigured,
   initialProducts,
 }: AdminDashboardClientProps) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
@@ -220,33 +220,46 @@ export function AdminDashboardClient({
 
   if (!authenticated) {
     return (
-      <div className="min-h-[100dvh] bg-basalt text-chalk flex items-center justify-center px-4 py-10" data-theme="dark">
+      <div
+        className="min-h-[100dvh] bg-black-q text-paper flex items-center justify-center px-4 py-10"
+        data-theme="dark"
+      >
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE_SETTLE }}
-          className="w-full max-w-md border border-[var(--line-hairline-dark)] bg-basalt-elev p-6 sm:p-10 space-y-6"
+          className="w-full max-w-md border-[3px] border-[var(--q-line-dark)] bg-graphite p-6 sm:p-10 space-y-6"
         >
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-3">
-              <StudioMark size={26} />
-              <span className="font-sans text-xs font-medium tracking-[0.14em] uppercase">
-                Meridian Admin
+              <QuadrosMark size={26} variant="mono-light" />
+              <span className="font-display text-xs tracking-[0.2em] uppercase">
+                QUADROS Admin
               </span>
             </div>
-            <Lock className="h-4 w-4 text-chalk-muted" aria-hidden="true" />
+            <Lock className="h-4 w-4 text-ash-q" aria-hidden="true" />
           </div>
 
           <div className="space-y-1.5">
-            <h1 className="type-h2 text-chalk text-2xl sm:text-3xl">Catalog Studio</h1>
-            <p className="text-sm text-chalk-muted">
-              Sign in to add, edit, or delete products, upload photos, and update pricing.
+            <h1 className="type-h2 text-paper text-2xl sm:text-3xl">Workshop Catalog</h1>
+            <p className="text-sm text-ash-q">
+              Sign in to add, edit, or delete pieces, upload build photos, and update pricing.
             </p>
           </div>
 
+          {!adminConfigured && (
+            <div className="border border-grain-light/50 bg-black-q p-3.5 text-xs text-ash-q space-y-1">
+              <p className="type-mono text-grain-light uppercase">Environment Setup Needed</p>
+              <p>
+                Set <code className="text-paper">ADMIN_PASSWORD</code> in{' '}
+                <code className="text-paper">.env.local</code> before signing in.
+              </p>
+            </div>
+          )}
+
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="admin-password" className="block type-mono text-chalk-muted uppercase">
+              <label htmlFor="admin-password" className="block type-mono text-ash-q uppercase">
                 Admin Password
               </label>
               <div className="relative">
@@ -256,48 +269,35 @@ export function AdminDashboardClient({
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter studio password"
-                  className="w-full min-h-[48px] border border-[var(--line-hairline-dark)] bg-basalt px-3.5 pr-12 text-base sm:text-sm text-chalk placeholder:text-chalk-muted/50 focus:border-narra-dark focus:outline-none"
+                  placeholder="Enter ADMIN_PASSWORD"
+                  className="w-full min-h-[48px] border border-[var(--q-line-dark)] bg-black-q px-3.5 pr-12 text-base sm:text-sm text-paper placeholder:text-ash-q/50 focus:border-grain-light focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center text-chalk-muted hover:text-chalk cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center text-ash-q hover:text-paper cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            {authError && (
-              <p className="type-mono text-narra-dark">{authError}</p>
-            )}
+            {authError && <p className="type-mono text-grain-light">{authError}</p>}
 
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full min-h-[48px] bg-chalk text-timber type-label hover:bg-limestone-soft active:scale-[0.985] transition-all cursor-pointer disabled:opacity-60"
+              className="btn-primary-light w-full min-h-[48px] type-label cursor-pointer disabled:opacity-60"
             >
               {authLoading ? 'Signing in...' : 'Enter Dashboard'}
             </button>
           </form>
 
-          {usingDefaultPassword && (
-            <div className="border-t border-[var(--line-hairline-dark)] pt-4 space-y-1">
-              <p className="type-mono text-chalk-muted">
-                Default password: <span className="text-chalk">meridian-admin</span>
-              </p>
-              <p className="text-xs text-chalk-muted/80">
-                Set <code className="text-chalk">ADMIN_PASSWORD</code> in <code className="text-chalk">.env.local</code> to change it.
-              </p>
-            </div>
-          )}
-
           <div className="pt-1">
             <Link
               href="/"
-              className="link-editorial type-mono inline-flex min-h-[44px] items-center gap-1.5 text-chalk-muted hover:text-chalk pb-0.5"
+              className="link-editorial type-mono inline-flex min-h-[44px] items-center gap-1.5 text-ash-q hover:text-paper pb-0.5"
             >
               <span>Back to storefront</span>
               <span className="link-arrow" aria-hidden="true">→</span>
@@ -309,17 +309,19 @@ export function AdminDashboardClient({
   }
 
   return (
-    <div className="min-h-screen bg-limestone text-timber pb-28 md:pb-20">
+    <div className="min-h-screen bg-mist text-ink pb-28 md:pb-20">
       {/* Top Studio Bar */}
-      <header className="sticky top-0 z-30 bg-limestone/95 backdrop-blur-md border-b border-[var(--line-hairline)]">
+      <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-md border-b border-[var(--q-line)]">
         <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 h-14 sm:h-20 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <StudioMark size={22} />
+          <div className="flex items-center gap-3 min-w-0">
+            <QuadrosMark size={24} />
             <div className="min-w-0">
-              <span className="font-sans text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase block truncate">
-                Meridian Woodworks
+              <span className="font-display text-[11px] sm:text-xs tracking-[0.2em] uppercase block truncate">
+                QUADROS Admin
               </span>
-              <span className="type-mono text-ash text-[11px]">Catalog Admin</span>
+              <span className="type-mono text-ink-muted text-[11px]">
+                Woodworks &amp; Custom Furniture
+              </span>
             </div>
           </div>
 
@@ -327,7 +329,7 @@ export function AdminDashboardClient({
             <Link
               href="/"
               target="_blank"
-              className="btn-outline hidden sm:inline-flex min-h-[42px] items-center gap-1.5 border border-[var(--line-hairline)] px-4 type-label text-timber"
+              className="btn-outline hidden sm:inline-flex min-h-[42px] items-center gap-1.5 border border-[var(--q-line)] px-4 type-label text-ink"
             >
               <span>View Site</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -339,14 +341,14 @@ export function AdminDashboardClient({
               className="btn-primary hidden md:inline-flex min-h-[42px] items-center gap-1.5 px-5 type-label cursor-pointer"
             >
               <Plus className="h-4 w-4" />
-              <span>Add Product</span>
+              <span>Add Piece</span>
             </button>
 
             <button
               type="button"
               onClick={handleLogout}
               aria-label="Sign out"
-              className="btn-icon inline-flex min-h-[42px] min-w-[42px] items-center justify-center border border-[var(--line-hairline)] text-timber cursor-pointer"
+              className="btn-icon inline-flex min-h-[42px] min-w-[42px] items-center justify-center border border-[var(--q-line)] text-ink cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -357,35 +359,43 @@ export function AdminDashboardClient({
       <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 space-y-5 sm:space-y-8">
         {/* KPI Summary Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          <div className="border border-[var(--line-hairline)] bg-limestone-soft/45 p-3.5 sm:p-5">
-            <p className="type-mono text-ash uppercase text-[11px] sm:text-xs">Total Pieces</p>
-            <p className="font-serif text-2xl sm:text-3xl text-timber mt-0.5 sm:mt-1">{stats.total}</p>
+          <div className="border-[2px] border-black-q/15 bg-paper p-3.5 sm:p-5">
+            <p className="type-mono text-ink-muted uppercase text-[11px] sm:text-xs">Total Pieces</p>
+            <p className="font-sans font-medium text-2xl sm:text-3xl text-ink mt-0.5 sm:mt-1">
+              {stats.total}
+            </p>
           </div>
-          <div className="border border-[var(--line-hairline)] bg-limestone-soft/45 p-3.5 sm:p-5">
-            <p className="type-mono text-ash uppercase text-[11px] sm:text-xs">Priced</p>
-            <p className="font-serif text-2xl sm:text-3xl text-timber mt-0.5 sm:mt-1">{stats.priced}</p>
+          <div className="border-[2px] border-black-q/15 bg-paper p-3.5 sm:p-5">
+            <p className="type-mono text-ink-muted uppercase text-[11px] sm:text-xs">Priced</p>
+            <p className="font-sans font-medium text-2xl sm:text-3xl text-ink mt-0.5 sm:mt-1">
+              {stats.priced}
+            </p>
           </div>
-          <div className="border border-[var(--line-hairline)] bg-limestone-soft/45 p-3.5 sm:p-5">
-            <p className="type-mono text-ash uppercase text-[11px] sm:text-xs">Featured</p>
-            <p className="font-serif text-2xl sm:text-3xl text-timber mt-0.5 sm:mt-1">{stats.featured}</p>
+          <div className="border-[2px] border-black-q/15 bg-paper p-3.5 sm:p-5">
+            <p className="type-mono text-ink-muted uppercase text-[11px] sm:text-xs">Featured</p>
+            <p className="font-sans font-medium text-2xl sm:text-3xl text-ink mt-0.5 sm:mt-1">
+              {stats.featured}
+            </p>
           </div>
-          <div className="border border-[var(--line-hairline)] bg-limestone-soft/45 p-3.5 sm:p-5">
-            <p className="type-mono text-ash uppercase text-[11px] sm:text-xs">Categories</p>
-            <p className="font-serif text-2xl sm:text-3xl text-timber mt-0.5 sm:mt-1">{stats.categories}</p>
+          <div className="border-[2px] border-black-q/15 bg-paper p-3.5 sm:p-5">
+            <p className="type-mono text-ink-muted uppercase text-[11px] sm:text-xs">Categories</p>
+            <p className="font-sans font-medium text-2xl sm:text-3xl text-ink mt-0.5 sm:mt-1">
+              {stats.categories}
+            </p>
           </div>
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="space-y-3 pb-4 border-b border-[var(--line-hairline)]">
+        <div className="space-y-3 pb-4 border-b border-[var(--q-line)]">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="h-4 w-4 text-ash absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="h-4 w-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, SKU, or collection..."
-                className="w-full min-h-[48px] sm:min-h-[44px] border border-[var(--line-hairline)] bg-limestone pl-10 pr-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                className="w-full min-h-[48px] sm:min-h-[44px] border border-[var(--q-line)] bg-paper pl-10 pr-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
               />
             </div>
 
@@ -393,7 +403,7 @@ export function AdminDashboardClient({
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="hidden md:block min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-sm text-timber focus:border-narra focus:outline-none cursor-pointer"
+                className="hidden md:block min-h-[44px] border border-[var(--q-line)] bg-paper px-3 text-sm text-ink focus:border-grain focus:outline-none cursor-pointer"
               >
                 <option value="all">All Categories ({products.length})</option>
                 {CATEGORIES.map((c) => (
@@ -408,8 +418,8 @@ export function AdminDashboardClient({
                 onClick={() => setFeaturedOnly((v) => !v)}
                 className={`min-h-[44px] px-4 type-label border transition-colors cursor-pointer ${
                   featuredOnly
-                    ? 'bg-basalt text-chalk border-basalt'
-                    : 'border-[var(--line-hairline)] text-ash hover:text-timber'
+                    ? 'bg-black-q text-paper border-black-q'
+                    : 'border-[var(--q-line)] bg-paper text-ink-muted hover:text-ink'
                 }`}
               >
                 Featured Only
@@ -424,8 +434,8 @@ export function AdminDashboardClient({
               onClick={() => setCategoryFilter('all')}
               className={`min-h-[38px] px-3.5 type-mono shrink-0 border transition-colors ${
                 categoryFilter === 'all'
-                  ? 'bg-basalt text-chalk border-basalt'
-                  : 'border-[var(--line-hairline)] text-ash'
+                  ? 'bg-black-q text-paper border-black-q'
+                  : 'border-[var(--q-line)] bg-paper text-ink-muted'
               }`}
             >
               All ({products.length})
@@ -441,8 +451,8 @@ export function AdminDashboardClient({
                   onClick={() => setCategoryFilter(c.slug)}
                   className={`min-h-[38px] px-3.5 type-mono shrink-0 border transition-colors ${
                     active
-                      ? 'bg-basalt text-chalk border-basalt'
-                      : 'border-[var(--line-hairline)] text-ash'
+                      ? 'bg-black-q text-paper border-black-q'
+                      : 'border-[var(--q-line)] bg-paper text-ink-muted'
                   }`}
                 >
                   {c.name} ({count})
@@ -454,9 +464,9 @@ export function AdminDashboardClient({
 
         {/* Product List */}
         {filteredProducts.length === 0 ? (
-          <div className="border border-[var(--line-hairline)] py-16 text-center space-y-3">
-            <p className="type-card text-timber">No matching products found.</p>
-            <p className="text-sm text-ash">Try clearing your search or tap Add Product.</p>
+          <div className="border border-[var(--q-line)] bg-paper py-16 text-center space-y-3">
+            <p className="type-card text-ink">No matching pieces found.</p>
+            <p className="text-sm text-ink-muted">Try clearing your search or tap Add Piece.</p>
           </div>
         ) : (
           <>
@@ -475,22 +485,22 @@ export function AdminDashboardClient({
                 return (
                   <article
                     key={item.slug}
-                    className="border border-[var(--line-hairline)] bg-limestone p-4 space-y-3.5"
+                    className="border-[2px] border-black-q/20 bg-paper p-4 space-y-3.5"
                   >
-                    {/* Top Row: Thumbnail + Name + Star */}
                     <div className="flex items-start gap-3.5">
                       <Link
                         href={`/products/${item.slug}`}
                         target="_blank"
-                        className="relative h-20 w-20 shrink-0 overflow-hidden bg-limestone-soft border border-[var(--line-hairline)]"
+                        className="relative h-20 w-20 shrink-0 overflow-hidden bg-mist-deep border border-[var(--q-line)]"
                       >
                         <PreviewImage
                           src={primaryImg?.src}
                           alt={item.name}
                           cropMode={primaryImg?.cropMode}
+                          objectPosition={primaryImg?.objectPosition}
                           sizes="80px"
                         />
-                        <span className="absolute bottom-1 right-1 bg-basalt/80 text-chalk px-1.5 py-0.5 type-mono text-[10px]">
+                        <span className="absolute bottom-1 right-1 bg-black-q/85 text-paper px-1.5 py-0.5 type-mono text-[10px]">
                           {totalPhotos}
                         </span>
                       </Link>
@@ -499,29 +509,30 @@ export function AdminDashboardClient({
                         <Link
                           href={`/products/${item.slug}`}
                           target="_blank"
-                          className="text-base font-medium text-timber leading-snug line-clamp-2 hover:text-narra"
+                          className="text-base font-medium text-ink leading-snug line-clamp-2 hover:text-grain"
                         >
                           {item.name}
                         </Link>
-                        <p className="type-mono text-ash truncate">{catLabel}</p>
-                        <p className="type-mono text-ash/80 text-[11px] truncate">{item.sku}</p>
+                        <p className="type-mono text-ink-muted truncate">{catLabel}</p>
+                        <p className="type-mono text-ink-muted/80 text-[11px] truncate">
+                          {item.sku}
+                        </p>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => void handleToggleFeatured(item)}
-                        aria-label={item.featured ? 'Unfeature product' : 'Feature product'}
+                        aria-label={item.featured ? 'Unfeature piece' : 'Feature piece'}
                         className={`inline-flex h-11 w-11 shrink-0 items-center justify-center border transition-colors cursor-pointer ${
                           item.featured
-                            ? 'border-narra bg-narra/10 text-narra'
-                            : 'border-[var(--line-hairline)] text-ash'
+                            ? 'border-grain bg-grain/10 text-grain'
+                            : 'border-[var(--q-line)] text-ink-muted'
                         }`}
                       >
                         <Star className={`h-4 w-4 ${item.featured ? 'fill-current' : ''}`} />
                       </button>
                     </div>
 
-                    {/* Middle Row: Full-Width Tap-to-Edit Price */}
                     {isEditingPrice ? (
                       <div className="flex items-center gap-2">
                         <input
@@ -536,8 +547,8 @@ export function AdminDashboardClient({
                             if (e.key === 'Enter') void handleInlinePriceSave(item);
                             if (e.key === 'Escape') setInlinePriceSlug(null);
                           }}
-                          placeholder="Price in PHP (blank = on request)"
-                          className="flex-1 min-w-0 min-h-[46px] border border-narra bg-limestone px-3 text-base text-timber focus:outline-none"
+                          placeholder="Price in PHP (blank = quote)"
+                          className="flex-1 min-w-0 min-h-[46px] border border-grain bg-mist px-3 text-base text-ink focus:outline-none"
                         />
                         <button
                           type="button"
@@ -551,7 +562,7 @@ export function AdminDashboardClient({
                           type="button"
                           onClick={() => setInlinePriceSlug(null)}
                           aria-label="Cancel price edit"
-                          className="btn-icon inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center border border-[var(--line-hairline)] text-ash cursor-pointer"
+                          className="btn-icon inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center border border-[var(--q-line)] text-ink-muted cursor-pointer"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -563,24 +574,23 @@ export function AdminDashboardClient({
                           setInlinePriceSlug(item.slug);
                           setInlinePriceValue(item.price ? String(item.price) : '');
                         }}
-                        className="w-full min-h-[46px] flex items-center justify-between px-3.5 bg-limestone-soft/65 border border-[var(--line-hairline)] text-left active:scale-[0.99] transition-transform cursor-pointer"
+                        className="w-full min-h-[46px] flex items-center justify-between px-3.5 bg-mist border border-[var(--q-line)] text-left active:scale-[0.99] transition-transform cursor-pointer"
                       >
-                        <span className="type-mono text-timber font-medium">
-                          {formatPrice(item.price, item.priceCurrency)}
+                        <span className="type-mono text-ink font-medium truncate pr-2">
+                          {formatPrice(item.price, item.priceCurrency, item.priceNote)}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 type-mono text-ash text-[11px]">
+                        <span className="inline-flex items-center gap-1.5 type-mono text-ink-muted text-[11px] shrink-0">
                           <Pencil className="h-3 w-3" />
-                          <span>Tap to edit price</span>
+                          <span>Edit</span>
                         </span>
                       </button>
                     )}
 
-                    {/* Bottom Action Bar */}
                     <div className="grid grid-cols-4 gap-2 pt-0.5">
                       <button
                         type="button"
                         onClick={() => openEditModal(item)}
-                        className="col-span-2 btn-outline inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-timber type-label text-timber cursor-pointer"
+                        className="col-span-2 btn-outline inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-black-q type-label text-ink cursor-pointer"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>Edit</span>
@@ -589,7 +599,7 @@ export function AdminDashboardClient({
                         type="button"
                         onClick={() => openDuplicateModal(item)}
                         aria-label={`Duplicate ${item.name}`}
-                        className="btn-icon inline-flex min-h-[44px] items-center justify-center gap-1 border border-[var(--line-hairline)] text-timber type-mono text-[11px] cursor-pointer"
+                        className="btn-icon inline-flex min-h-[44px] items-center justify-center gap-1 border border-[var(--q-line)] text-ink type-mono text-[11px] cursor-pointer"
                       >
                         <Copy className="h-3.5 w-3.5" />
                         <span>Copy</span>
@@ -598,7 +608,7 @@ export function AdminDashboardClient({
                         type="button"
                         onClick={() => setDeletingProduct(item)}
                         aria-label={`Delete ${item.name}`}
-                        className="btn-icon inline-flex min-h-[44px] items-center justify-center border border-[var(--line-hairline)] text-ash hover:text-timber cursor-pointer"
+                        className="btn-icon inline-flex min-h-[44px] items-center justify-center border border-[var(--q-line)] text-ink-muted hover:text-ink cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -609,9 +619,9 @@ export function AdminDashboardClient({
             </div>
 
             {/* Desktop Table Layout (lg+) */}
-            <div className="hidden lg:block border border-[var(--line-hairline)] divide-y divide-[var(--line-hairline)] bg-limestone">
-              <div className="grid grid-cols-12 gap-4 px-5 py-3 bg-limestone-soft/60 type-mono text-ash uppercase">
-                <div className="col-span-5">Product &amp; Photos</div>
+            <div className="hidden lg:block border-[2px] border-black-q/20 divide-y divide-[var(--q-line)] bg-paper">
+              <div className="grid grid-cols-12 gap-4 px-5 py-3 bg-mist type-mono text-ink-muted uppercase">
+                <div className="col-span-5">Piece &amp; Photos</div>
                 <div className="col-span-2">Category</div>
                 <div className="col-span-2">Price</div>
                 <div className="col-span-1 text-center">Featured</div>
@@ -631,20 +641,21 @@ export function AdminDashboardClient({
                 return (
                   <div
                     key={item.slug}
-                    className="grid grid-cols-12 gap-4 px-5 py-4 items-center hover:bg-limestone-soft/30 transition-colors"
+                    className="grid grid-cols-12 gap-4 px-5 py-4 items-center hover:bg-mist/50 transition-colors"
                   >
                     <div className="col-span-5 flex items-center gap-4 min-w-0">
-                      <div className="relative h-16 w-14 shrink-0 overflow-hidden bg-limestone-soft border border-[var(--line-hairline)]">
+                      <div className="relative h-16 w-14 shrink-0 overflow-hidden bg-mist-deep border border-[var(--q-line)]">
                         <PreviewImage
                           src={primaryImg?.src}
                           alt={item.name}
                           cropMode={primaryImg?.cropMode}
+                          objectPosition={primaryImg?.objectPosition}
                           sizes="64px"
                         />
                       </div>
                       <div className="min-w-0 space-y-0.5">
-                        <p className="text-sm font-medium text-timber truncate">{item.name}</p>
-                        <p className="type-mono text-ash truncate">
+                        <p className="text-sm font-medium text-ink truncate">{item.name}</p>
+                        <p className="type-mono text-ink-muted truncate">
                           {item.sku} · {totalPhotos} {totalPhotos === 1 ? 'photo' : 'photos'} ·{' '}
                           {item.finishes.length} {item.finishes.length === 1 ? 'finish' : 'finishes'}
                         </p>
@@ -652,7 +663,7 @@ export function AdminDashboardClient({
                     </div>
 
                     <div className="col-span-2">
-                      <span className="text-sm text-timber">{catLabel}</span>
+                      <span className="text-sm text-ink">{catLabel}</span>
                     </div>
 
                     <div className="col-span-2">
@@ -670,14 +681,14 @@ export function AdminDashboardClient({
                               if (e.key === 'Enter') void handleInlinePriceSave(item);
                               if (e.key === 'Escape') setInlinePriceSlug(null);
                             }}
-                            placeholder="0 = on request"
-                            className="w-28 min-h-[36px] border border-narra bg-limestone px-2 text-sm text-timber focus:outline-none"
+                            placeholder="0 = quote"
+                            className="w-28 min-h-[36px] border border-grain bg-mist px-2 text-sm text-ink focus:outline-none"
                           />
                           <button
                             type="button"
                             onClick={() => void handleInlinePriceSave(item)}
                             aria-label="Save price"
-                            className="btn-icon inline-flex h-9 w-9 items-center justify-center border border-[var(--line-hairline)] text-timber cursor-pointer"
+                            className="btn-icon inline-flex h-9 w-9 items-center justify-center border border-[var(--q-line)] text-ink cursor-pointer"
                           >
                             <Check className="h-4 w-4" />
                           </button>
@@ -685,7 +696,7 @@ export function AdminDashboardClient({
                             type="button"
                             onClick={() => setInlinePriceSlug(null)}
                             aria-label="Cancel price edit"
-                            className="btn-icon inline-flex h-9 w-9 items-center justify-center border border-[var(--line-hairline)] text-ash cursor-pointer"
+                            className="btn-icon inline-flex h-9 w-9 items-center justify-center border border-[var(--q-line)] text-ink-muted cursor-pointer"
                           >
                             <X className="h-4 w-4" />
                           </button>
@@ -697,11 +708,13 @@ export function AdminDashboardClient({
                             setInlinePriceSlug(item.slug);
                             setInlinePriceValue(item.price ? String(item.price) : '');
                           }}
-                          className="group inline-flex items-center gap-2 text-left type-mono text-timber hover:text-narra cursor-pointer"
+                          className="group inline-flex items-center gap-2 text-left type-mono text-xs text-ink hover:text-grain cursor-pointer"
                           title="Click to edit price"
                         >
-                          <span>{formatPrice(item.price, item.priceCurrency)}</span>
-                          <Pencil className="h-3 w-3 opacity-40 group-hover:opacity-100 transition-opacity" />
+                          <span className="line-clamp-2">
+                            {formatPrice(item.price, item.priceCurrency, item.priceNote)}
+                          </span>
+                          <Pencil className="h-3 w-3 shrink-0 opacity-40 group-hover:opacity-100 transition-opacity" />
                         </button>
                       )}
                     </div>
@@ -710,11 +723,11 @@ export function AdminDashboardClient({
                       <button
                         type="button"
                         onClick={() => void handleToggleFeatured(item)}
-                        aria-label={item.featured ? 'Unfeature product' : 'Feature product'}
+                        aria-label={item.featured ? 'Unfeature piece' : 'Feature piece'}
                         className={`inline-flex h-9 w-9 items-center justify-center border transition-colors cursor-pointer ${
                           item.featured
-                            ? 'border-narra bg-narra/10 text-narra'
-                            : 'border-[var(--line-hairline)] text-ash hover:text-timber'
+                            ? 'border-grain bg-grain/10 text-grain'
+                            : 'border-[var(--q-line)] text-ink-muted hover:text-ink'
                         }`}
                       >
                         <Star className={`h-4 w-4 ${item.featured ? 'fill-current' : ''}`} />
@@ -725,7 +738,7 @@ export function AdminDashboardClient({
                       <button
                         type="button"
                         onClick={() => openEditModal(item)}
-                        className="btn-outline inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--line-hairline)] px-3 type-label text-timber cursor-pointer"
+                        className="btn-outline inline-flex min-h-[38px] items-center gap-1.5 border border-[var(--q-line)] px-3 type-label text-ink cursor-pointer"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>Edit</span>
@@ -736,7 +749,7 @@ export function AdminDashboardClient({
                         onClick={() => openDuplicateModal(item)}
                         aria-label={`Duplicate ${item.name}`}
                         title="Duplicate design"
-                        className="btn-icon inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[var(--line-hairline)] text-timber cursor-pointer"
+                        className="btn-icon inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[var(--q-line)] text-ink cursor-pointer"
                       >
                         <Copy className="h-3.5 w-3.5" />
                       </button>
@@ -745,7 +758,7 @@ export function AdminDashboardClient({
                         href={`/products/${item.slug}`}
                         target="_blank"
                         aria-label={`View ${item.name}`}
-                        className="btn-icon inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[var(--line-hairline)] text-timber"
+                        className="btn-icon inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[var(--q-line)] text-ink"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </Link>
@@ -754,7 +767,7 @@ export function AdminDashboardClient({
                         type="button"
                         onClick={() => setDeletingProduct(item)}
                         aria-label={`Delete ${item.name}`}
-                        className="btn-icon inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[var(--line-hairline)] text-ash hover:text-timber cursor-pointer"
+                        className="btn-icon inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-[var(--q-line)] text-ink-muted hover:text-ink cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -767,25 +780,25 @@ export function AdminDashboardClient({
         )}
       </div>
 
-      {/* Mobile Floating Thumb-Zone Bar */}
+      {/* Sharp Monochrome Mobile Floating Bar */}
       <div
         className="fixed left-1/2 z-40 -translate-x-1/2 md:hidden"
         style={{ bottom: 'calc(16px + env(safe-area-inset-bottom))' }}
       >
-        <div className="flex items-center gap-1 rounded-full bg-basalt px-2 py-1.5 text-chalk shadow-[0_-8px_32px_rgba(22,21,19,0.28)] border border-[rgba(244,242,237,0.16)]">
+        <div className="flex items-center gap-1 bg-black-q px-2 py-1.5 text-paper shadow-[0_-8px_32px_rgba(13,13,13,0.3)] border border-[var(--q-line-dark)]">
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-narra px-5 type-label text-chalk active:scale-95 transition-transform cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 bg-grain px-5 type-label text-paper active:scale-95 transition-transform cursor-pointer"
           >
             <Plus className="h-4 w-4" />
-            <span>Add Product</span>
+            <span>Add Piece</span>
           </button>
-          <span className="h-4 w-px bg-[rgba(244,242,237,0.2)]" aria-hidden="true" />
+          <span className="h-4 w-px bg-[var(--q-line-dark)]" aria-hidden="true" />
           <Link
             href="/"
             target="_blank"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 type-label text-chalk-muted hover:text-chalk active:scale-95 transition-all"
+            className="inline-flex min-h-[44px] items-center gap-1.5 px-4 type-label text-ash-q hover:text-paper active:scale-95 transition-all"
           >
             <span>Site</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -793,7 +806,7 @@ export function AdminDashboardClient({
         </div>
       </div>
 
-      {/* Add / Edit / Duplicate Product Modal */}
+      {/* Add / Edit / Duplicate Modal */}
       <ProductFormModal
         open={modalOpen}
         mode={modalMode}
@@ -823,7 +836,7 @@ export function AdminDashboardClient({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDeletingProduct(null)}
-              className="absolute inset-0 bg-basalt/60"
+              className="absolute inset-0 bg-black-q/65"
             />
             <motion.div
               role="dialog"
@@ -832,12 +845,14 @@ export function AdminDashboardClient({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.2, ease: EASE_SETTLE }}
-              className="relative z-10 w-full max-w-md bg-limestone border border-[var(--line-hairline)] p-6 space-y-5 shadow-2xl"
+              className="relative z-10 w-full max-w-md bg-paper border-[3px] border-black-q p-6 space-y-5 shadow-2xl"
             >
               <div className="space-y-2">
-                <p className="type-mono text-narra uppercase">Confirm Deletion</p>
-                <h2 className="type-card text-timber">Delete &ldquo;{deletingProduct.name}&rdquo;?</h2>
-                <p className="text-sm text-ash">
+                <p className="type-mono text-grain uppercase">Confirm Deletion</p>
+                <h2 className="type-card text-ink">
+                  Delete &ldquo;{deletingProduct.name}&rdquo;?
+                </h2>
+                <p className="text-sm text-ink-muted">
                   This removes the piece ({deletingProduct.sku}) from the live catalog immediately.
                 </p>
               </div>
@@ -845,7 +860,7 @@ export function AdminDashboardClient({
                 <button
                   type="button"
                   onClick={() => setDeletingProduct(null)}
-                  className="btn-outline min-h-[46px] px-5 border border-timber text-timber type-label cursor-pointer"
+                  className="btn-outline min-h-[46px] px-5 border border-black-q text-ink type-label cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -862,7 +877,7 @@ export function AdminDashboardClient({
         )}
       </AnimatePresence>
 
-      {/* Mobile-Safe Toast Notification */}
+      {/* Toast Notification */}
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -872,8 +887,8 @@ export function AdminDashboardClient({
             transition={{ duration: 0.25, ease: EASE_SETTLE }}
             className={`fixed bottom-24 md:bottom-5 left-4 right-4 md:left-auto md:right-5 z-50 px-5 py-3.5 shadow-xl border type-label text-center md:text-left ${
               toast.type === 'ok'
-                ? 'bg-basalt text-chalk border-[var(--line-hairline-dark)]'
-                : 'bg-narra text-chalk border-narra'
+                ? 'bg-black-q text-paper border-[var(--q-line-dark)]'
+                : 'bg-grain text-paper border-grain'
             }`}
           >
             {toast.text}

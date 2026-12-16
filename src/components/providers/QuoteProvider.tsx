@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import type { CropMode } from '@/components/ui/PreviewImage';
 
 export const MAX_QUOTE_ITEMS = 5;
-const STORAGE_KEY = 'meridian-quote-list';
+const STORAGE_KEY = 'quadros-quote-list';
 
 export interface QuoteItem {
   key: string; // `${slug}__${finishId}`
@@ -113,9 +113,9 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
     const lines = items.map((item, idx) => {
       const url = `${origin}/products/${item.slug}?finish=${encodeURIComponent(item.finishId)}`;
-      return `${idx + 1}. ${item.name} (${item.sku}) × ${item.quantity}\n   Finish: ${item.finishName} | Size: ${item.dimensionsLabel}\n   Link: ${url}`;
+      return `${idx + 1}. ${item.name} (${item.sku}) × ${item.quantity}\n   Finish: ${item.finishName} | Size: ${item.dimensionsLabel || 'Made to your measurements'}\n   Link: ${url}`;
     });
-    return `Hello, I would like to request a quote for these pieces:\n\n${lines.join('\n\n')}`;
+    return `Hi QUADROS! I'd like to request a free consult & quote for these pieces:\n\n${lines.join('\n\n')}`;
   }, [items]);
 
   return (
@@ -143,4 +143,3 @@ export function useQuote() {
   if (!ctx) throw new Error('useQuote must be used inside QuoteProvider');
   return ctx;
 }
-

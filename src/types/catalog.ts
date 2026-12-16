@@ -2,26 +2,20 @@ import type { CropMode } from '@/components/ui/PreviewImage';
 
 export type CategorySlug =
   | 'dining-sets'
-  | 'dining-tables'
-  | 'dining-chairs'
-  | 'buffet-cabinets'
+  | 'live-edge-tables'
   | 'bed-frames'
-  | 'sofa-sets'
-  | 'accent-chairs'
-  | 'bar-chairs'
-  | 'coffee-table-sets'
-  | 'center-tables'
-  | 'side-tables'
-  | 'hallway-console-tables'
-  | 'tv-console-tables'
-  | 'office-tables'
+  | 'upholstery'
+  | 'doors-and-jambs'
   | 'modular-cabinets'
-  | 'doors';
+  | 'interior-fit-outs'
+  | 'custom-pieces';
 
 export interface CategoryDefinition {
   slug: CategorySlug;
   name: string;
-  previewImage: string;
+  hasMedia: boolean;
+  previewImage?: string;
+  imagePosition?: string;
   cropMode: CropMode;
   shortNote: string;
 }
@@ -29,12 +23,13 @@ export interface CategoryDefinition {
 export interface ProductFinish {
   id: string;
   name: string;
-  materialGroup: 'Timber' | 'Upholstery' | 'Metal & Glass';
-  swatchImage: string;
+  materialGroup: 'Solid Wood' | 'Upholstery' | 'Metal & Hardware';
+  swatchImage?: string;
   swatchHex: string;
   productImages: {
     src: string;
     cropMode: CropMode;
+    objectPosition?: string;
     alt: string;
   }[];
 }
@@ -44,20 +39,20 @@ export interface Product {
   sku: string;
   name: string;
   collection: string;
-  designerSlug: string;
   category: CategorySlug;
   story: string; // max 40 words
   materials: string[];
   finishes: ProductFinish[];
   dimensions: {
-    w: number;
-    d: number;
-    h: number;
+    w?: number;
+    d?: number;
+    h?: number;
     seatH?: number;
     customizable: boolean;
+    note?: string;
   };
   weightKg?: number;
-  leadTime: {
+  leadTime?: {
     min: number;
     max: number;
     unit: 'weeks';
@@ -81,46 +76,53 @@ export interface Product {
 export interface Space {
   slug: string;
   title: string;
-  location: string;
-  year: string;
-  architectCredit: string;
+  scope: string;
+  location?: string;
+  year?: string;
+  architectCredit?: string;
   heroImage: string;
+  objectPosition?: string;
   cropMode: CropMode;
-  gallery: { src: string; cropMode: CropMode; caption: string }[];
+  gallery: {
+    src: string;
+    cropMode: CropMode;
+    objectPosition?: string;
+    caption: string;
+  }[];
   summary: string;
-  productSlugs: string[];
-}
-
-export interface Designer {
-  slug: string;
-  name: string;
-  role: string;
-  location: string;
-  portrait: string;
-  cropMode: CropMode;
-  bio: string;
   productSlugs: string[];
 }
 
 export interface MaterialItem {
   slug: string;
   name: string;
-  group: 'Timber' | 'Upholstery' | 'Metal & Glass';
+  group: 'Solid Wood' | 'Upholstery' | 'Finishes & Laminates' | 'Metal & Hardware';
   origin: string;
   lightBehavior: string;
   care: string;
+  confirmNote: string;
   swatchHex: string;
   swatchImage?: string;
 }
 
-export interface Showroom {
+export interface BrandContact {
   name: string;
-  city: string;
+  wordmark: string;
+  descriptor: string;
+  tagline: string;
+  positioning: string;
+  primaryCta: string;
   address: string;
   hours: string;
-  phones: string[];
-  whatsappNumber: string;
+  phone: string;
+  phoneHref: string;
+  viberUrl: string;
+  email: string;
   messengerUrl: string;
   facebookUrl: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  tiktokHandle: string;
+  tiktokUrl: string;
   googleMapsUrl: string;
 }

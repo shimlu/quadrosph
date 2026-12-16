@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { ContactClient } from '@/components/contact/ContactClient';
 
 export const metadata: Metadata = {
-  title: 'Direct Concierge',
+  title: 'Contact',
   description:
-    'Connect directly via WhatsApp or Messenger for pricing, slabs, and custom joinery.',
+    'DM QUADROS on Messenger, Viber, Instagram, TikTok, or email for a free consult and quote.',
 };
 
 export default function ContactPage() {
@@ -13,7 +13,7 @@ export default function ContactPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 pt-32 pb-24">
-          <p className="type-mono text-ash">Loading concierge…</p>
+          <p className="type-mono text-ink-muted">Loading contact…</p>
         </div>
       }
     >
@@ -21,4 +21,3 @@ export default function ContactPage() {
     </Suspense>
   );
 }
-

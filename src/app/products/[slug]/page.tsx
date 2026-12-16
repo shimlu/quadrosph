@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlugFromStore(slug);
-  if (!product) return { title: 'Product Not Found' };
+  if (!product) return { title: 'Piece Not Found' };
 
   return {
     title: product.name,
@@ -43,7 +43,7 @@ export default async function ProductDetailPage({
     description: product.story,
     brand: {
       '@type': 'Brand',
-      name: 'Meridian Woodworks',
+      name: 'QUADROS',
     },
     material: product.materials.join(', '),
   };
@@ -57,7 +57,7 @@ export default async function ProductDetailPage({
       <Suspense
         fallback={
           <div className="mx-auto max-w-[1560px] px-4 sm:px-8 lg:px-12 pt-32 pb-24">
-            <p className="type-mono text-ash">Loading piece…</p>
+            <p className="type-mono text-ink-muted">Loading piece…</p>
           </div>
         }
       >

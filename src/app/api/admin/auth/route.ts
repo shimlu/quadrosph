@@ -3,7 +3,7 @@ import {
   ADMIN_COOKIE_NAME,
   getAdminPassword,
   isAdminAuthenticated,
-  isUsingDefaultPassword,
+  isAdminConfigured,
   signSessionToken,
 } from '@/lib/adminAuth';
 
@@ -11,20 +11,36 @@ export async function GET() {
   const authenticated = await isAdminAuthenticated();
   return NextResponse.json({
     authenticated,
-    usingDefaultPassword: isUsingDefaultPassword(),
+    configured: isAdminConfigured(),
   });
 }
 
 export async function POST(request: Request) {
   try {
+    const expected = getAdminPassword();
+    if (!expected) {
+      return NextResponse.json(
+        { error: 'Admin password is not configured in environment variables.' },
+        { status: 503 }
+      );
+    }
+
     const body = (await request.json()) as { password?: string };
     const provided = typeof body?.password === 'string' ? body.password : '';
-    if (provided !== getAdminPassword()) {
+    if (provided !== expected) {
       return NextResponse.json({ error: 'Invalid password' }, { status: 401 });
     }
 
+    const token = signSessionToken();
+    if (!token) {
+      return NextResponse.json(
+        { error: 'Admin session secret is not configured.' },
+        { status: 503 }
+      );
+    }
+
     const res = NextResponse.json({ authenticated: true });
-    res.cookies.set(ADMIN_COOKIE_NAME, signSessionToken(), {
+    res.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
@@ -48,4 +64,3 @@ export async function DELETE() {
   });
   return res;
 }
-

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { frame, cancelFrame, MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
@@ -11,19 +11,18 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       smoothWheel: true,
     });
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    const update = ({ timestamp }: { timestamp: number }) => {
+      lenis.raf(timestamp);
     };
-    rafId = requestAnimationFrame(raf);
+
+    frame.update(update, true);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      cancelFrame(update);
       lenis.destroy();
     };
   }, []);

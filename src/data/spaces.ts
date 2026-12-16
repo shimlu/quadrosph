@@ -2,70 +2,93 @@ import type { Space } from '@/types/catalog';
 
 export const SPACES: Space[] = [
   {
-    slug: 'showroom-dining-gallery',
-    title: 'Showroom Dining Gallery',
-    location: 'North Design District',
-    year: '2025',
-    architectCredit: 'Studio Joinery Workshop',
-    heroImage: '/images/samples/dining-sets.jpg',
+    slug: 'storefront-pivot-door-fitout',
+    title: 'Storefront Pivot Door & Ceiling Fit-out',
+    scope: 'Commercial Entry & Fit-out',
+    heroImage: '/images/quadros/panel-doors/pivot-panel-door-storefront.jpg',
+    objectPosition: '58% 42%',
     cropMode: 'clean',
     gallery: [
       {
-        src: '/images/samples/dining-sets.jpg',
+        src: '/images/quadros/panel-doors/pivot-panel-door-storefront.jpg',
         cropMode: 'clean',
-        caption: 'Eight-seater dining ensemble with central glass inlay under warm gallery spots.',
+        objectPosition: '58% 42%',
+        caption:
+          'Custom horizontal-groove wood pivot door fitted into a black steel glass storefront beneath slatted wood soffit cladding.',
+      },
+      {
+        src: '/images/quadros/panel-doors/fluted-slat-pivot-door-black-pull.jpg',
+        cropMode: 'clean',
+        caption:
+          'Full-height vertical slatted pivot door paired with an elongated matte black pull handle in workshop assembly.',
       },
     ],
     summary:
-      'Installed in our showroom to demonstrate solid hardwood dining proportions against limewash walls and stone floors.',
-    productSlugs: ['dining-set-01', 'bar-chair-01', 'hallway-console-01'],
+      'Architectural entry work pairing custom wood-panel pivot doors and soffit cladding with black steel glazing frames.',
+    productSlugs: ['pivot-panel-entry-door', 'carved-fluted-arch-double-doors'],
   },
   {
-    slug: 'corner-glass-residence',
-    title: 'Corner Glass Residence',
-    location: 'Southridge Pavilion',
-    year: '2025',
-    architectCredit: 'Atelier North',
-    heroImage: '/images/samples/dining-tables.jpg',
+    slug: 'commercial-lounge-upholstery',
+    title: 'Commercial Lounge Seating Fit-out',
+    scope: 'Custom Commercial Upholstery',
+    heroImage: '/images/quadros/upholstery/curved-velvet-lounge-sofa.jpg',
     cropMode: 'clean',
     gallery: [
       {
-        src: '/images/samples/dining-tables.jpg',
+        src: '/images/quadros/upholstery/curved-velvet-lounge-sofa.jpg',
         cropMode: 'clean',
-        caption: 'Single-slab dining table positioned along corner glazing.',
+        caption:
+          'Serpentine three-tier blush velvet lounge sofa built around a custom rounded center table.',
       },
       {
-        src: '/images/samples/modular-cabinets.jpg',
+        src: '/images/quadros/upholstery/curved-velvet-lounge-sofa-detail.jpg',
         cropMode: 'clean',
-        caption: 'Floor-to-ceiling modular timber wall cabinetry.',
+        caption:
+          'Tailored curved seam work and stacked cylindrical cushion tiers upholstered in velvet.',
+      },
+      {
+        src: '/images/quadros/upholstery/custom-sofa-hardwood-frame-workshop.jpg',
+        cropMode: 'clean',
+        caption:
+          'Kiln-dried hardwood sofa carcass framed in our workshop prior to foam shaping and upholstery.',
       },
     ],
     summary:
-      'A daylight-filled residence anchored by a full-width single-slab dining table and custom floor-to-ceiling modular millwork.',
-    productSlugs: ['dining-table-01', 'modular-cabinet-01', 'bed-frame-01'],
+      'Curved three-tier velvet banquette seating built from a custom hardwood frame in our shop and installed for a commercial retail lounge.',
+    productSlugs: ['curved-velvet-lounge-sofa', 'boucle-channel-lounge-chair'],
   },
   {
-    slug: 'warm-plaster-suite',
-    title: 'Warm Plaster Master Suite',
-    location: 'Westwood Residence',
-    year: '2024',
-    architectCredit: 'Atelier North',
-    heroImage: '/images/samples/bed-frames.jpg',
+    slug: 'residential-dining-and-bedroom-suite',
+    title: 'Residential Dining & Bedroom Joinery',
+    scope: 'Custom Home Furniture',
+    heroImage: '/images/quadros/dining-sets/fluted-pedestal-dining-set-wide.jpg',
     cropMode: 'clean',
     gallery: [
       {
-        src: '/images/samples/bed-frames.jpg',
+        src: '/images/quadros/dining-sets/fluted-pedestal-dining-set-wide.jpg',
         cropMode: 'clean',
-        caption: 'Floating platform bed with integrated headboard and nightstands.',
+        caption:
+          'Custom ten-seater dining table supported by fluted dark drum pedestals with upholstered terracotta pedestal chairs.',
       },
       {
-        src: '/images/samples/coffee-table-sets.jpg',
+        src: '/images/quadros/bed-frames/storage-headboard-platform-bed-slats.jpg',
         cropMode: 'clean',
-        caption: 'Slatted lounge chairs in the adjacent sitting room.',
+        caption:
+          'Built-in storage headboard platform bed with solid wood deck slats fitted neatly into a bedroom alcove.',
+      },
+      {
+        src: '/images/quadros/panel-doors/blonde-raised-panel-double-doors-installed.jpg',
+        cropMode: 'clean',
+        caption:
+          'Matched pair of solid raised-panel double doors hung with brass hardware and casing.',
       },
     ],
     summary:
-      'Quiet bedroom and lounge architecture pairing oiled platform joinery with solid-panel interior doors.',
-    productSlugs: ['bed-frame-01', 'coffee-table-set-01', 'solid-wood-door-01'],
+      'Custom-sized dining ensembles, alcove storage bed frames, and raised-panel double doors fabricated to residential room dimensions.',
+    productSlugs: [
+      'fluted-pedestal-dining-set',
+      'storage-headboard-platform-bed',
+      'raised-panel-double-doors',
+    ],
   },
 ];

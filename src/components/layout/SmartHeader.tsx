@@ -1,41 +1,62 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
+import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { StudioMark } from '@/components/brand/StudioMark';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
+import { QuadrosMark } from '@/components/brand/QuadrosMark';
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { useQuote } from '@/components/providers/QuoteProvider';
 import { EASE_SETTLE } from '@/components/ui/MotionPrimitives';
 
 const NAV_LINKS = [
-  { href: '/products', label: 'Products' },
-  { href: '/materials', label: 'Materials' },
-  { href: '/spaces', label: 'Spaces' },
-  { href: '/commission', label: 'Commission' },
-  { href: '/showroom', label: 'Showroom' },
+  { href: '/products', label: 'Furniture' },
+  { href: '/#services', label: 'Services' },
+  { href: '/spaces', label: 'Projects' },
+  { href: '/materials', label: 'Woods' },
+  { href: '/about', label: 'About' },
 ];
 
 export function SmartHeader() {
   const pathname = usePathname();
-  const isDarkHero = pathname === '/' || pathname === '/showroom';
+  const shouldReduce = useReducedMotion();
+  const isDarkHero =
+    pathname === '/products' || pathname === '/showroom' || pathname === '/about';
   const [pastTop, setPastTop] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastYRef = useRef(0);
   const { items, openDrawer } = useQuote();
 
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   });
 
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setPastTop(latest > 32);
+    if (shouldReduce) {
+      setHidden(false);
+      return;
+    }
+    const delta = latest - lastYRef.current;
+    if (latest > 140 && delta > 8) {
+      setHidden(true);
+    } else if (delta < -6 || latest <= 100) {
+      setHidden(false);
+    }
+    lastYRef.current = latest;
+  });
+
   useEffect(() => {
-    const onScroll = () => {
-      setPastTop(window.scrollY > 32);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    setHidden(false);
   }, [pathname]);
 
   const darkSurface = isDarkHero && !pastTop;
@@ -44,13 +65,13 @@ export function SmartHeader() {
 
   return (
     <motion.header
-      initial={{ y: -12, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.55, ease: EASE_SETTLE }}
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      initial={shouldReduce ? false : { y: -12, opacity: 0 }}
+      animate={{ y: hidden ? '-105%' : '0%', opacity: 1 }}
+      transition={{ duration: 0.35, ease: EASE_SETTLE }}
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
         darkSurface
-          ? 'bg-gradient-to-b from-basalt/80 to-transparent text-chalk border-b border-transparent'
-          : 'bg-limestone/95 text-timber border-b border-[var(--line-hairline)] backdrop-blur-md shadow-[0_6px_28px_rgba(22,21,19,0.06)]'
+          ? 'bg-gradient-to-b from-black-q/85 to-transparent text-paper border-b border-transparent'
+          : 'bg-mist/95 text-ink border-b border-[var(--q-line)] backdrop-blur-md shadow-[0_6px_28px_rgba(13,13,13,0.06)]'
       }`}
     >
       <div
@@ -58,36 +79,41 @@ export function SmartHeader() {
           pastTop ? 'h-14 sm:h-16' : 'h-16 sm:h-20'
         }`}
       >
-        <Link
+        <TransitionLink
           href="/"
           className="inline-flex items-center gap-3 min-h-[44px] pr-2 group"
-          aria-label="Meridian Woodworks Home"
+          aria-label="QUADROS Woodworks & Custom Furniture Home"
         >
-          <StudioMark
-            size={26}
+          <QuadrosMark
+            size={28}
+            variant={darkSurface ? 'mono-light' : 'color'}
+            hoverBevel
             className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-active:scale-95"
           />
-          <span className="font-sans text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase transition-opacity duration-200 group-hover:opacity-80">
-            Meridian Woodworks
+          <span className="font-display text-xs sm:text-[13px] tracking-[0.22em] uppercase transition-opacity duration-200 group-hover:opacity-80">
+            QUADROS
           </span>
-        </Link>
+        </TransitionLink>
 
         {/* Desktop primary navigation */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 lg:gap-9">
           {NAV_LINKS.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active =
+              item.href === '/#services'
+                ? false
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
-              <Link
+              <TransitionLink
                 key={item.href}
                 href={item.href}
                 className={`relative type-label py-2 transition-colors duration-200 ${
                   active
                     ? darkSurface
-                      ? 'text-chalk'
-                      : 'text-timber'
+                      ? 'text-paper'
+                      : 'text-ink'
                     : darkSurface
-                      ? 'nav-link-underline text-chalk/80 hover:text-chalk'
-                      : 'nav-link-underline text-ash hover:text-timber'
+                      ? 'nav-link-underline text-paper/80 hover:text-paper'
+                      : 'nav-link-underline text-ink-muted hover:text-ink'
                 }`}
               >
                 {item.label}
@@ -96,55 +122,52 @@ export function SmartHeader() {
                     layoutId="header-active-nav"
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                     className={`absolute left-0 right-0 bottom-0 h-[1.5px] ${
-                      darkSurface ? 'bg-narra-dark' : 'bg-narra'
+                      darkSurface ? 'bg-grain-light' : 'bg-grain'
                     }`}
                   />
                 )}
-              </Link>
+              </TransitionLink>
             );
           })}
         </nav>
 
         <div className="hidden md:flex items-center">
-          <motion.button
+          <button
             type="button"
             onClick={openDrawer}
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ duration: 0.2, ease: EASE_SETTLE }}
-            className={`type-label inline-flex items-center gap-2 min-h-[40px] px-3.5 border transition-colors duration-200 cursor-pointer ${
-              darkSurface
-                ? 'border-chalk/25 text-chalk hover:border-narra-dark hover:bg-chalk/10'
-                : 'border-[var(--line-hairline)] text-timber hover:border-narra hover:text-narra hover:bg-limestone-soft/70'
+            className={`type-label inline-flex items-center gap-2.5 min-h-[42px] px-4 cursor-pointer ${
+              darkSurface ? 'btn-primary-light' : 'btn-primary'
             }`}
           >
-            <span>Quote</span>
-            <span className="inline-flex overflow-hidden type-mono opacity-85">
-              (
+            <span>Free Quote</span>
+            <span
+              className={`inline-flex min-w-[20px] h-5 items-center justify-center px-1 type-mono text-[11px] ${
+                darkSurface ? 'bg-black-q text-paper' : 'bg-charcoal text-paper'
+              }`}
+            >
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={items.length}
-                  initial={{ y: -8, opacity: 0 }}
+                  initial={shouldReduce ? false : { y: -8, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: 8, opacity: 0 }}
+                  exit={shouldReduce ? undefined : { y: 8, opacity: 0 }}
                   transition={{ duration: 0.2, ease: EASE_SETTLE }}
                   className="inline-block"
                 >
                   {items.length}
                 </motion.span>
               </AnimatePresence>
-              )
             </span>
-          </motion.button>
+          </button>
         </div>
       </div>
 
-      {/* Architectural scroll progress hairline */}
+      {/* Grain-colored scroll progress hairline */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className={`h-[1.5px] w-full origin-left ${
-          darkSurface ? 'bg-narra-dark' : 'bg-narra'
+        className={`h-[2px] w-full origin-left ${
+          darkSurface ? 'bg-grain-light' : 'bg-grain'
         }`}
       />
     </motion.header>

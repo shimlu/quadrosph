@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { CategoryDefinition } from '@/types/catalog';
 import { PreviewImage } from '@/components/ui/PreviewImage';
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { EASE_SETTLE } from '@/components/ui/MotionPrimitives';
 
 interface FocusProductSliderProps {
@@ -13,10 +13,8 @@ interface FocusProductSliderProps {
 }
 
 /**
- * Center-mode snap carousel with native mobile swipe/flick physics and 1:1 PC drag:
- * - Mobile: native CSS scroll-snap-type: x mandatory + touch momentum
- * - PC: two-finger trackpad horizontal scroll + 1:1 pointer drag-to-scroll
- * - Zero React re-renders during scroll: scale & opacity are driven via requestAnimationFrame
+ * Center-mode snap carousel with native mobile swipe physics and 1:1 PC drag:
+ * - Restyled for QUADROS with crisp black frames, diamond index badge, and Michroma tags.
  */
 export function FocusProductSlider({ categories }: FocusProductSliderProps) {
   const count = categories.length;
@@ -82,12 +80,10 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
     const track = trackRef.current;
     const target = slideRefs.current[index];
     if (!track || !target) return;
-    const left =
-      target.offsetLeft - track.clientWidth / 2 + target.clientWidth / 2;
+    const left = target.offsetLeft - track.clientWidth / 2 + target.clientWidth / 2;
     track.scrollTo({ left, behavior });
   }, []);
 
-  // Center on slide 1 on initial mount so left & right flanking slides are visible
   useEffect(() => {
     const initial = count > 2 ? 1 : 0;
     scrollToSlide(initial, 'instant');
@@ -102,7 +98,6 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
   const prev = () => scrollToSlide((activeIndex - 1 + count) % count);
   const next = () => scrollToSlide((activeIndex + 1) % count);
 
-  // 1:1 mouse drag-to-scroll on desktop (touch uses native browser swipe)
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'touch') return;
     e.preventDefault();
@@ -146,7 +141,6 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
       track.releasePointerCapture(e.pointerId);
     }
 
-    // Apply gentle flick momentum then re-enable snap
     const v = dragRef.current.velocity;
     let targetIdx = activeRef.current;
     if (Math.abs(v) > 0.35) {
@@ -175,17 +169,18 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
   };
 
   const activeCategory = categories[activeIndex] ?? categories[0];
-  const progressPct = ((activeIndex + 1) / count) * 100;
+  const progressPct = ((activeIndex + 1) / Math.max(count, 1)) * 100;
+
+  if (!activeCategory) return null;
 
   return (
     <div
       className="select-none"
       role="region"
-      aria-label="Featured product categories"
+      aria-label="Featured furniture categories"
       tabIndex={0}
       onKeyDown={onKeyDown}
     >
-      {/* Native Scroll-Snap Center-Mode Track */}
       <div
         ref={trackRef}
         onScroll={scheduleUpdate}
@@ -195,35 +190,50 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
         onPointerCancel={endPointerDrag}
         onDragStart={(e) => e.preventDefault()}
         onClickCapture={onClickCapture}
-        className="no-scrollbar flex items-center gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory py-2 px-[13vw] sm:px-[28vw] lg:px-[34vw] cursor-grab active:cursor-grabbing"
+        className="no-scrollbar flex items-center gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory py-4 px-[13vw] sm:px-[28vw] lg:px-[34vw] cursor-grab active:cursor-grabbing"
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {categories.map((cat, idx) => {
           const isCenter = idx === activeIndex;
+          const badgeNum = String(idx + 1).padStart(2, '0');
           return (
             <div
               key={cat.slug}
               ref={(el) => {
                 slideRefs.current[idx] = el;
               }}
-              className="snap-center shrink-0 w-[74vw] sm:w-[44vw] lg:w-[32vw] max-w-[480px] aspect-[4/5] will-change-transform"
+              className="snap-center shrink-0 w-[74vw] sm:w-[44vw] lg:w-[32vw] max-w-[460px] aspect-[4/5] will-change-transform"
             >
               {isCenter ? (
-                <Link
+                <TransitionLink
                   href={`/products/category/${cat.slug}`}
                   draggable={false}
                   onDragStart={(e) => e.preventDefault()}
-                  className="group block h-full w-full overflow-hidden bg-limestone-soft focus-visible:outline-2 focus-visible:outline-narra focus-visible:outline-offset-4"
+                  className="group relative block h-full w-full overflow-hidden border-[4px] border-black-q bg-charcoal focus-visible:outline-2 focus-visible:outline-grain focus-visible:outline-offset-4"
                 >
                   <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
                     <PreviewImage
                       src={cat.previewImage}
                       alt={cat.name}
                       cropMode={cat.cropMode}
+                      objectPosition={cat.imagePosition}
                       sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 32vw"
                     />
                   </div>
-                </Link>
+                  {/* Diamond index badge */}
+                  <div
+                    className="absolute top-4 left-4 h-9 w-9 rotate-45 bg-black-q border border-ash-q/40 flex items-center justify-center"
+                    aria-hidden="true"
+                  >
+                    <span className="-rotate-45 font-display text-[10px] text-paper">
+                      {badgeNum}
+                    </span>
+                  </div>
+                  {/* Made to order chip */}
+                  <span className="absolute bottom-4 left-4 bg-black-q/90 text-paper px-3 py-1 type-eyebrow text-[9px] tracking-[0.2em]">
+                    MADE TO ORDER
+                  </span>
+                </TransitionLink>
               ) : (
                 <button
                   type="button"
@@ -231,13 +241,14 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
                   onDragStart={(e) => e.preventDefault()}
                   onClick={() => scrollToSlide(idx, 'smooth')}
                   aria-label={`Focus ${cat.name}`}
-                  className="group block h-full w-full overflow-hidden bg-limestone-soft cursor-pointer"
+                  className="group relative block h-full w-full overflow-hidden border-[3px] border-black-q/70 bg-charcoal cursor-pointer"
                 >
                   <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]">
                     <PreviewImage
                       src={cat.previewImage}
                       alt={cat.name}
                       cropMode={cat.cropMode}
+                      objectPosition={cat.imagePosition}
                       sizes="(max-width: 640px) 60vw, 28vw"
                     />
                   </div>
@@ -248,8 +259,8 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
         })}
       </div>
 
-      {/* Active Slide Caption + View All Products Button */}
-      <div className="mx-auto max-w-[520px] pt-6 text-center space-y-2">
+      {/* Active Slide Caption + View All Furniture Button */}
+      <div className="mx-auto max-w-[540px] pt-6 text-center space-y-2">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.slug}
@@ -259,29 +270,30 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
             transition={{ duration: 0.28, ease: EASE_SETTLE }}
             className="space-y-2"
           >
-            <h3 className="type-card text-timber">{activeCategory.name}</h3>
-            <p className="text-sm text-ash">{activeCategory.shortNote}</p>
+            <p className="type-eyebrow text-[10px] text-grain">{activeCategory.name}</p>
+            <h3 className="type-card text-ink">{activeCategory.name}</h3>
+            <p className="text-sm text-ink-muted">{activeCategory.shortNote}</p>
           </motion.div>
         </AnimatePresence>
 
         <div className="pt-3">
-          <Link
+          <TransitionLink
             href="/products"
             className="btn-primary inline-flex min-h-[48px] items-center justify-center px-7 type-label"
           >
-            View all products
-          </Link>
+            Browse all furniture
+          </TransitionLink>
         </div>
       </div>
 
       {/* Hairline Progress & Arrow Controls */}
-      <div className="mt-6 flex items-center gap-6">
+      <div className="mt-8 flex items-center gap-6">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={prev}
             aria-label="Previous category"
-            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline)] text-timber cursor-pointer"
+            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--q-line)] bg-paper text-ink cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           </button>
@@ -289,20 +301,20 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
             type="button"
             onClick={next}
             aria-label="Next category"
-            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline)] text-timber cursor-pointer"
+            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--q-line)] bg-paper text-ink cursor-pointer"
           >
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </div>
 
-        <div className="relative h-px flex-1 bg-[rgba(30,25,22,0.14)]" aria-hidden="true">
+        <div className="relative h-px flex-1 bg-[var(--q-line)]" aria-hidden="true">
           <div
-            className="absolute top-0 left-0 h-px bg-narra transition-all duration-300"
+            className="absolute top-0 left-0 h-px bg-grain transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
 
-        <span className="type-mono text-ash shrink-0">
+        <span className="type-mono text-ink-muted shrink-0">
           {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
         </span>
       </div>

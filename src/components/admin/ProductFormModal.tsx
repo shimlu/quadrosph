@@ -50,42 +50,34 @@ function createEmptyProduct(): Product {
     slug: '',
     sku: '',
     name: '',
-    collection: 'Dining Tables',
-    designerSlug: 'studio-workshop',
-    category: 'dining-tables',
+    collection: 'Dining Sets',
+    category: 'dining-sets',
     story: '',
-    materials: ['mahogany'],
+    materials: ['warm-walnut-hardwood'],
     finishes: [
       {
-        id: 'natural-oil',
-        name: 'Natural Satin Oil',
-        materialGroup: 'Timber',
-        swatchImage: '/images/samples/dining-tables.jpg',
-        swatchHex: '#7D4624',
+        id: 'warm-walnut-satin',
+        name: 'Warm Walnut Satin',
+        materialGroup: 'Solid Wood',
+        swatchImage: '/images/quadros/dining-sets/solid-wood-dining-set-8-seater-indoor.jpg',
+        swatchHex: '#5C3824',
         productImages: [],
       },
     ],
     dimensions: {
-      w: 180,
-      d: 90,
-      h: 76,
       customizable: true,
-    },
-    leadTime: {
-      min: 5,
-      max: 7,
-      unit: 'weeks',
+      note: 'Made to your measurements',
     },
     indoorOutdoor: 'indoor',
     care: 'Wipe with a dry cotton cloth. Avoid standing moisture.',
-    downloads: [{ label: 'Specification Sheet (PDF)', format: 'PDF', url: null }],
+    downloads: [],
     relatedSpaces: [],
     relatedProducts: [],
     featured: false,
     isPreviewAsset: false,
     price: undefined,
     priceCurrency: 'PHP',
-    priceNote: '',
+    priceNote: 'Made to order — message for a free quote',
   };
 }
 
@@ -115,7 +107,6 @@ export function ProductFormModal({
     if (product) {
       const cloned = structuredClone(product);
       if (mode === 'create') {
-        // Duplicating an existing custom design
         cloned.name = `${cloned.name} (Copy)`;
         cloned.slug = slugify(cloned.name);
         cloned.sku = cloned.sku ? `${cloned.sku}-COPY` : '';
@@ -191,9 +182,11 @@ export function ProductFormModal({
     const next: ProductFinish = {
       id,
       name: 'New Finish',
-      materialGroup: 'Timber',
-      swatchImage: form.finishes[0]?.productImages[0]?.src ?? '/images/samples/dining-tables.jpg',
-      swatchHex: '#6B3E23',
+      materialGroup: 'Solid Wood',
+      swatchImage:
+        form.finishes[0]?.productImages[0]?.src ??
+        '/images/quadros/dining-sets/solid-wood-dining-set-8-seater-indoor.jpg',
+      swatchHex: '#5C3824',
       productImages: [],
     };
     setForm((prev) => ({ ...prev, finishes: [...prev.finishes, next] }));
@@ -234,7 +227,7 @@ export function ProductFormModal({
         uploaded.push({
           src: data.url,
           cropMode: 'clean',
-          alt: form.name || 'Solid hardwood furniture',
+          alt: form.name || 'Custom wood furniture by QUADROS',
         });
       }
 
@@ -269,7 +262,7 @@ export function ProductFormModal({
           {
             src: raw,
             cropMode: 'clean' as CropMode,
-            alt: prev.name || 'Solid hardwood furniture',
+            alt: prev.name || 'Custom wood furniture by QUADROS',
           },
         ];
         return {
@@ -338,7 +331,7 @@ export function ProductFormModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.sku.trim()) {
-      onError('Product Name and SKU are required.');
+      onError('Piece Name and SKU are required.');
       return;
     }
 
@@ -356,12 +349,12 @@ export function ProductFormModal({
       });
       const data = (await res.json()) as { product?: Product; error?: string };
       if (!res.ok || !data.product) {
-        throw new Error(data.error || 'Failed to save product');
+        throw new Error(data.error || 'Failed to save piece');
       }
 
       onSaved(data.product, isEdit ? 'edit' : 'create');
     } catch (err) {
-      onError(err instanceof Error ? err.message : 'Failed to save product');
+      onError(err instanceof Error ? err.message : 'Failed to save piece');
     } finally {
       setSaving(false);
     }
@@ -377,46 +370,46 @@ export function ProductFormModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="absolute inset-0 bg-basalt/65 backdrop-blur-xs"
+            className="absolute inset-0 bg-black-q/65 backdrop-blur-xs"
           />
 
           <motion.div
             data-lenis-prevent
             role="dialog"
             aria-modal="true"
-            aria-label={isEdit ? `Edit ${product?.name}` : 'Add New Product'}
+            aria-label={isEdit ? `Edit ${product?.name}` : 'Add New Piece'}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.3, ease: EASE_SETTLE }}
-            className="relative z-10 flex h-[100dvh] sm:h-auto sm:max-h-[92vh] w-full sm:max-w-4xl flex-col bg-limestone text-timber sm:border sm:border-[var(--line-hairline)] shadow-2xl"
+            className="relative z-10 flex h-[100dvh] sm:h-auto sm:max-h-[92vh] w-full sm:max-w-4xl flex-col bg-mist text-ink sm:border-[3px] sm:border-black-q shadow-2xl"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[var(--line-hairline)] px-4 sm:px-8 py-3.5 sm:py-4 shrink-0">
+            <div className="flex items-center justify-between border-b border-[var(--q-line)] bg-paper px-4 sm:px-8 py-3.5 sm:py-4 shrink-0">
               <div className="min-w-0 pr-3">
-                <p className="type-mono text-ash uppercase truncate">
+                <p className="type-mono text-ink-muted uppercase truncate">
                   {isEdit
                     ? `Editing · ${product?.sku}`
                     : product
                       ? 'Duplicating Design'
                       : 'New Catalog Piece'}
                 </p>
-                <h2 className="type-card text-timber mt-0.5 truncate">
-                  {isEdit ? form.name || 'Edit Product' : product ? 'Duplicate Product' : 'Add Product'}
+                <h2 className="type-card text-ink mt-0.5 truncate">
+                  {isEdit ? form.name || 'Edit Piece' : product ? 'Duplicate Piece' : 'Add Piece'}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="btn-icon inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line-hairline)] sm:border-transparent text-timber cursor-pointer shrink-0"
+                className="btn-icon inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--q-line)] sm:border-transparent text-ink cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Sticky Mobile Quick-Jump Tabs */}
-            <div className="flex items-center gap-1.5 border-b border-[var(--line-hairline)] bg-limestone-soft/50 px-4 sm:px-8 py-2 overflow-x-auto no-scrollbar shrink-0">
+            {/* Quick-Jump Tabs */}
+            <div className="flex items-center gap-1.5 border-b border-[var(--q-line)] bg-mist-deep/50 px-4 sm:px-8 py-2 overflow-x-auto no-scrollbar shrink-0">
               {SECTION_TABS.map((tab) => (
                 <button
                   key={tab.id}
@@ -424,8 +417,8 @@ export function ProductFormModal({
                   onClick={() => scrollToSection(tab.id)}
                   className={`min-h-[36px] px-3.5 type-mono uppercase shrink-0 border transition-colors cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-basalt text-chalk border-basalt'
-                      : 'border-[var(--line-hairline)] bg-limestone text-ash hover:text-timber'
+                      ? 'bg-black-q text-paper border-black-q'
+                      : 'border-[var(--q-line)] bg-paper text-ink-muted hover:text-ink'
                   }`}
                 >
                   {tab.label}
@@ -441,37 +434,37 @@ export function ProductFormModal({
             >
               {/* 1. Basic Details */}
               <section id="section-basics" className="space-y-4">
-                <h3 className="type-mono text-narra uppercase border-b border-[var(--line-hairline)] pb-2">
+                <h3 className="type-mono text-grain uppercase border-b border-[var(--q-line)] pb-2">
                   1 · Basic Details
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block type-mono text-ash uppercase">Product Name *</label>
+                    <label className="block type-mono text-ink-muted uppercase">Piece Name *</label>
                     <input
                       type="text"
                       required
                       value={form.name}
                       onChange={(e) => handleNameChange(e.target.value)}
-                      placeholder="e.g. Single Slab Dining Table"
-                      className="w-full min-h-[46px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="e.g. Live Edge Dining Set"
+                      className="w-full min-h-[46px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block type-mono text-ash uppercase">SKU *</label>
+                    <label className="block type-mono text-ink-muted uppercase">SKU *</label>
                     <input
                       type="text"
                       required
                       value={form.sku}
                       onChange={(e) => updateField('sku', e.target.value)}
-                      placeholder="e.g. MW-DT-02"
-                      className="w-full min-h-[46px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="e.g. QDR-DS-04"
+                      className="w-full min-h-[46px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block type-mono text-ash uppercase">URL Slug</label>
+                    <label className="block type-mono text-ink-muted uppercase">URL Slug</label>
                     <input
                       type="text"
                       value={form.slug}
@@ -480,16 +473,16 @@ export function ProductFormModal({
                         updateField('slug', slugify(e.target.value));
                       }}
                       placeholder="auto-generated-from-name"
-                      className="w-full min-h-[46px] border border-[var(--line-hairline)] bg-limestone-soft/60 px-3 text-base sm:text-sm font-mono text-timber focus:border-narra focus:outline-none"
+                      className="w-full min-h-[46px] border border-[var(--q-line)] bg-mist-deep/60 px-3 text-base sm:text-sm font-mono text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block type-mono text-ash uppercase">Category *</label>
+                    <label className="block type-mono text-ink-muted uppercase">Category *</label>
                     <select
                       value={form.category}
                       onChange={(e) => handleCategoryChange(e.target.value as CategorySlug)}
-                      className="w-full min-h-[46px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      className="w-full min-h-[46px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c.slug} value={c.slug}>
@@ -500,25 +493,25 @@ export function ProductFormModal({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block type-mono text-ash uppercase">Collection Label</label>
+                    <label className="block type-mono text-ink-muted uppercase">Collection Label</label>
                     <input
                       type="text"
                       value={form.collection}
                       onChange={(e) => updateField('collection', e.target.value)}
-                      placeholder="e.g. Dining Tables"
-                      className="w-full min-h-[46px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="e.g. Dining Sets"
+                      className="w-full min-h-[46px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
 
                   <div className="flex items-end pb-1">
-                    <label className="inline-flex items-center gap-3 cursor-pointer select-none min-h-[46px] w-full border border-[var(--line-hairline)] sm:border-transparent px-3 sm:px-0">
+                    <label className="inline-flex items-center gap-3 cursor-pointer select-none min-h-[46px] w-full border border-[var(--q-line)] sm:border-transparent px-3 sm:px-0">
                       <input
                         type="checkbox"
                         checked={Boolean(form.featured)}
                         onChange={(e) => updateField('featured', e.target.checked)}
-                        className="h-5 w-5 accent-narra"
+                        className="h-5 w-5 accent-grain"
                       />
-                      <span className="type-label text-timber">
+                      <span className="type-label text-ink">
                         Feature on Home Page
                       </span>
                     </label>
@@ -526,26 +519,26 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block type-mono text-ash uppercase">Story / Description</label>
+                  <label className="block type-mono text-ink-muted uppercase">Story / Description (≤ 40 words)</label>
                   <textarea
                     rows={3}
                     value={form.story}
                     onChange={(e) => updateField('story', e.target.value)}
-                    placeholder="Short architectural description of timber, joinery, and finish..."
-                    className="w-full border border-[var(--line-hairline)] bg-limestone p-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                    placeholder="Honest description of the wood, joinery, and finish..."
+                    className="w-full border border-[var(--q-line)] bg-paper p-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                   />
                 </div>
               </section>
 
               {/* 2. Pricing */}
               <section id="section-pricing" className="space-y-4">
-                <h3 className="type-mono text-narra uppercase border-b border-[var(--line-hairline)] pb-2">
+                <h3 className="type-mono text-grain uppercase border-b border-[var(--q-line)] pb-2">
                   2 · Pricing
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="block type-mono text-ash uppercase">
-                      Price (PHP) — blank for &ldquo;Price on request&rdquo;
+                    <label className="block type-mono text-ink-muted uppercase">
+                      Price (PHP) — blank for &ldquo;Made to order&rdquo;
                     </label>
                     <input
                       type="number"
@@ -557,19 +550,19 @@ export function ProductFormModal({
                         const raw = e.target.value;
                         updateField('price', raw === '' ? undefined : Number(raw));
                       }}
-                      placeholder="e.g. 68000"
-                      className="w-full min-h-[46px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="Leave blank for quote on request"
+                      className="w-full min-h-[46px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block type-mono text-ash uppercase">Price Note (Optional)</label>
+                    <label className="block type-mono text-ink-muted uppercase">Price Note (Optional)</label>
                     <input
                       type="text"
                       value={form.priceNote ?? ''}
                       onChange={(e) => updateField('priceNote', e.target.value)}
-                      placeholder="e.g. Starting price · 8-seater"
-                      className="w-full min-h-[46px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="e.g. Made to order — message for a free quote"
+                      className="w-full min-h-[46px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
                 </div>
@@ -577,12 +570,12 @@ export function ProductFormModal({
 
               {/* 3. Photos & Finishes */}
               <section id="section-photos" className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[var(--line-hairline)] pb-2">
-                  <h3 className="type-mono text-narra uppercase">3 · Photos &amp; Finishes</h3>
+                <div className="flex items-center justify-between border-b border-[var(--q-line)] pb-2">
+                  <h3 className="type-mono text-grain uppercase">3 · Photos &amp; Finishes</h3>
                   <button
                     type="button"
                     onClick={addFinish}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 type-mono text-timber hover:text-narra cursor-pointer"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 type-mono text-ink hover:text-grain cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Finish</span>
@@ -593,15 +586,15 @@ export function ProductFormModal({
                   {form.finishes.map((finish, fIdx) => (
                     <div
                       key={`${finish.id}-${fIdx}`}
-                      className="border border-[var(--line-hairline)] bg-limestone-soft/45 p-3.5 sm:p-5 space-y-4"
+                      className="border border-[var(--q-line)] bg-paper p-3.5 sm:p-5 space-y-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="type-mono text-ash">FINISH #{fIdx + 1}</span>
+                        <span className="type-mono text-ink-muted">FINISH #{fIdx + 1}</span>
                         {form.finishes.length > 1 && (
                           <button
                             type="button"
                             onClick={() => removeFinish(fIdx)}
-                            className="inline-flex min-h-[36px] items-center gap-1 type-mono text-ash hover:text-timber cursor-pointer"
+                            className="inline-flex min-h-[36px] items-center gap-1 type-mono text-ink-muted hover:text-ink cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             <span>Remove Finish</span>
@@ -611,17 +604,17 @@ export function ProductFormModal({
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="space-y-1">
-                          <label className="block type-mono text-ash uppercase">Finish Name</label>
+                          <label className="block type-mono text-ink-muted uppercase">Finish Name</label>
                           <input
                             type="text"
                             value={finish.name}
                             onChange={(e) => updateFinish(fIdx, { name: e.target.value })}
-                            className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                            className="w-full min-h-[44px] border border-[var(--q-line)] bg-mist px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                           />
                         </div>
 
                         <div className="space-y-1">
-                          <label className="block type-mono text-ash uppercase">Material Group</label>
+                          <label className="block type-mono text-ink-muted uppercase">Material Group</label>
                           <select
                             value={finish.materialGroup}
                             onChange={(e) =>
@@ -629,34 +622,34 @@ export function ProductFormModal({
                                 materialGroup: e.target.value as ProductFinish['materialGroup'],
                               })
                             }
-                            className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                            className="w-full min-h-[44px] border border-[var(--q-line)] bg-mist px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                           >
-                            <option value="Timber">Timber</option>
+                            <option value="Solid Wood">Solid Wood</option>
                             <option value="Upholstery">Upholstery</option>
-                            <option value="Metal & Glass">Metal &amp; Glass</option>
+                            <option value="Metal & Hardware">Metal &amp; Hardware</option>
                           </select>
                         </div>
 
                         <div className="space-y-1">
-                          <label className="block type-mono text-ash uppercase">Swatch Color</label>
+                          <label className="block type-mono text-ink-muted uppercase">Swatch Color</label>
                           <div className="flex items-center gap-2">
                             <input
                               type="color"
                               value={finish.swatchHex}
                               onChange={(e) => updateFinish(fIdx, { swatchHex: e.target.value })}
-                              className="h-11 w-12 cursor-pointer border border-[var(--line-hairline)] bg-limestone p-1"
+                              className="h-11 w-12 cursor-pointer border border-[var(--q-line)] bg-mist p-1"
                             />
                             <input
                               type="text"
                               value={finish.swatchHex}
                               onChange={(e) => updateFinish(fIdx, { swatchHex: e.target.value })}
-                              className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm font-mono text-timber focus:border-narra focus:outline-none"
+                              className="w-full min-h-[44px] border border-[var(--q-line)] bg-mist px-3 text-base sm:text-sm font-mono text-ink focus:border-grain focus:outline-none"
                             />
                           </div>
                         </div>
                       </div>
 
-                      {/* Direct Phone Camera + Gallery Upload */}
+                      {/* Camera + Gallery Upload */}
                       <div className="space-y-2.5 pt-1">
                         <input
                           ref={(el) => {
@@ -709,7 +702,7 @@ export function ProductFormModal({
                             type="button"
                             onClick={() => galleryInputRefs.current[fIdx]?.click()}
                             disabled={uploadingFinishIdx === fIdx}
-                            className="btn-outline inline-flex min-h-[48px] items-center justify-center gap-2 border border-timber px-4 type-label text-timber cursor-pointer disabled:opacity-50"
+                            className="btn-outline inline-flex min-h-[48px] items-center justify-center gap-2 border border-black-q px-4 type-label text-ink cursor-pointer disabled:opacity-50"
                           >
                             <ImageIcon className="h-4 w-4" />
                             <span>Gallery</span>
@@ -718,21 +711,21 @@ export function ProductFormModal({
 
                         <div className="flex gap-2">
                           <div className="relative flex-1">
-                            <LinkIcon className="h-3.5 w-3.5 text-ash absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <LinkIcon className="h-3.5 w-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input
                               type="text"
                               value={urlInputs[fIdx] ?? ''}
                               onChange={(e) =>
                                 setUrlInputs((prev) => ({ ...prev, [fIdx]: e.target.value }))
                               }
-                              placeholder="Or paste /images/... path"
-                              className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone pl-8 pr-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                              placeholder="Or paste /images/quadros/... path"
+                              className="w-full min-h-[44px] border border-[var(--q-line)] bg-mist pl-8 pr-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                             />
                           </div>
                           <button
                             type="button"
                             onClick={() => addPhotoByUrl(fIdx)}
-                            className="btn-icon border border-[var(--line-hairline)] px-4 type-mono text-timber cursor-pointer"
+                            className="btn-icon border border-[var(--q-line)] px-4 type-mono text-ink cursor-pointer"
                           >
                             Add
                           </button>
@@ -741,7 +734,7 @@ export function ProductFormModal({
 
                       {/* Photo Grid */}
                       {finish.productImages.length === 0 ? (
-                        <p className="type-mono text-ash py-2">
+                        <p className="type-mono text-ink-muted py-2">
                           No photos yet. Tap Take Photo or Gallery above.
                         </p>
                       ) : (
@@ -749,17 +742,18 @@ export function ProductFormModal({
                           {finish.productImages.map((img, pIdx) => (
                             <div
                               key={`${img.src}-${pIdx}`}
-                              className="border border-[var(--line-hairline)] bg-limestone p-2.5 space-y-2"
+                              className="border border-[var(--q-line)] bg-mist p-2.5 space-y-2"
                             >
-                              <div className="relative aspect-[4/3] w-full overflow-hidden bg-limestone-soft">
+                              <div className="relative aspect-[4/3] w-full overflow-hidden bg-mist-deep">
                                 <PreviewImage
                                   src={img.src}
                                   alt={img.alt}
                                   cropMode={img.cropMode}
+                                  objectPosition={img.objectPosition}
                                   sizes="240px"
                                 />
                                 {pIdx === 0 && (
-                                  <span className="absolute top-2 left-2 bg-basalt/85 text-chalk px-2 py-0.5 type-mono text-[10px]">
+                                  <span className="absolute top-2 left-2 bg-black-q/85 text-paper px-2 py-0.5 type-mono text-[10px]">
                                     PRIMARY
                                   </span>
                                 )}
@@ -772,7 +766,7 @@ export function ProductFormModal({
                                   updatePhotoMeta(fIdx, pIdx, { alt: e.target.value })
                                 }
                                 placeholder="Image alt text"
-                                className="w-full min-h-[38px] border border-[var(--line-hairline)] bg-limestone px-2.5 text-base sm:text-xs text-timber focus:border-narra focus:outline-none"
+                                className="w-full min-h-[38px] border border-[var(--q-line)] bg-paper px-2.5 text-base sm:text-xs text-ink focus:border-grain focus:outline-none"
                               />
 
                               <div className="flex items-center justify-between gap-1.5">
@@ -783,11 +777,11 @@ export function ProductFormModal({
                                       cropMode: e.target.value as CropMode,
                                     })
                                   }
-                                  className="min-h-[38px] border border-[var(--line-hairline)] bg-limestone px-2 type-mono text-xs text-timber"
+                                  className="min-h-[38px] border border-[var(--q-line)] bg-paper px-2 type-mono text-xs text-ink"
                                 >
                                   <option value="clean">Clean</option>
-                                  <option value="wood-framed">Wood Framed</option>
-                                  <option value="bottom-bar">Bottom Bar</option>
+                                  <option value="wood-framed">Framed Crop</option>
+                                  <option value="bottom-bar">Top Focus</option>
                                 </select>
 
                                 <div className="flex items-center gap-1">
@@ -796,7 +790,7 @@ export function ProductFormModal({
                                     disabled={pIdx === 0}
                                     onClick={() => movePhoto(fIdx, pIdx, -1)}
                                     aria-label="Move photo left"
-                                    className="btn-icon inline-flex h-10 w-10 items-center justify-center border border-[var(--line-hairline)] text-timber disabled:opacity-30 cursor-pointer"
+                                    className="btn-icon inline-flex h-10 w-10 items-center justify-center border border-[var(--q-line)] text-ink disabled:opacity-30 cursor-pointer"
                                   >
                                     <ArrowLeft className="h-3.5 w-3.5" />
                                   </button>
@@ -805,7 +799,7 @@ export function ProductFormModal({
                                     disabled={pIdx === finish.productImages.length - 1}
                                     onClick={() => movePhoto(fIdx, pIdx, 1)}
                                     aria-label="Move photo right"
-                                    className="btn-icon inline-flex h-10 w-10 items-center justify-center border border-[var(--line-hairline)] text-timber disabled:opacity-30 cursor-pointer"
+                                    className="btn-icon inline-flex h-10 w-10 items-center justify-center border border-[var(--q-line)] text-ink disabled:opacity-30 cursor-pointer"
                                   >
                                     <ArrowRight className="h-3.5 w-3.5" />
                                   </button>
@@ -813,7 +807,7 @@ export function ProductFormModal({
                                     type="button"
                                     onClick={() => removePhoto(fIdx, pIdx)}
                                     aria-label="Remove photo"
-                                    className="btn-icon inline-flex h-10 w-10 items-center justify-center border border-[var(--line-hairline)] text-ash hover:text-timber cursor-pointer"
+                                    className="btn-icon inline-flex h-10 w-10 items-center justify-center border border-[var(--q-line)] text-ink-muted hover:text-ink cursor-pointer"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </button>
@@ -830,61 +824,64 @@ export function ProductFormModal({
 
               {/* 4. Dimensions, Materials & Care */}
               <section id="section-specs" className="space-y-4">
-                <h3 className="type-mono text-narra uppercase border-b border-[var(--line-hairline)] pb-2">
+                <h3 className="type-mono text-grain uppercase border-b border-[var(--q-line)] pb-2">
                   4 · Dimensions, Materials &amp; Care
                 </h3>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="space-y-1">
-                    <label className="block type-mono text-ash uppercase">Width (cm)</label>
+                    <label className="block type-mono text-ink-muted uppercase">Width (cm opt)</label>
                     <input
                       type="number"
                       inputMode="numeric"
-                      min={1}
-                      value={form.dimensions.w}
+                      min={0}
+                      value={form.dimensions.w ?? ''}
                       onChange={(e) =>
                         updateField('dimensions', {
                           ...form.dimensions,
-                          w: Number(e.target.value) || 0,
+                          w: e.target.value ? Number(e.target.value) : undefined,
                         })
                       }
-                      className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="Custom"
+                      className="w-full min-h-[44px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="block type-mono text-ash uppercase">Depth (cm)</label>
+                    <label className="block type-mono text-ink-muted uppercase">Depth (cm opt)</label>
                     <input
                       type="number"
                       inputMode="numeric"
-                      min={1}
-                      value={form.dimensions.d}
+                      min={0}
+                      value={form.dimensions.d ?? ''}
                       onChange={(e) =>
                         updateField('dimensions', {
                           ...form.dimensions,
-                          d: Number(e.target.value) || 0,
+                          d: e.target.value ? Number(e.target.value) : undefined,
                         })
                       }
-                      className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="Custom"
+                      className="w-full min-h-[44px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="block type-mono text-ash uppercase">Height (cm)</label>
+                    <label className="block type-mono text-ink-muted uppercase">Height (cm opt)</label>
                     <input
                       type="number"
                       inputMode="numeric"
-                      min={1}
-                      value={form.dimensions.h}
+                      min={0}
+                      value={form.dimensions.h ?? ''}
                       onChange={(e) =>
                         updateField('dimensions', {
                           ...form.dimensions,
-                          h: Number(e.target.value) || 0,
+                          h: e.target.value ? Number(e.target.value) : undefined,
                         })
                       }
-                      className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      placeholder="Custom"
+                      className="w-full min-h-[44px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="block type-mono text-ash uppercase">Seat H (opt)</label>
+                    <label className="block type-mono text-ink-muted uppercase">Seat H (opt)</label>
                     <input
                       type="number"
                       inputMode="numeric"
@@ -897,7 +894,7 @@ export function ProductFormModal({
                         })
                       }
                       placeholder="—"
-                      className="w-full min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                      className="w-full min-h-[44px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                     />
                   </div>
                 </div>
@@ -913,39 +910,55 @@ export function ProductFormModal({
                           customizable: e.target.checked,
                         })
                       }
-                      className="h-5 w-5 accent-narra"
+                      className="h-5 w-5 accent-grain"
                     />
-                    <span className="text-sm text-timber">Custom sizing available</span>
+                    <span className="text-sm text-ink">Made to your measurements</span>
                   </label>
 
                   <div className="flex items-center gap-2">
-                    <span className="type-mono text-ash">LEAD (WKS):</span>
+                    <span className="type-mono text-ink-muted">LEAD (WKS):</span>
                     <input
                       type="number"
                       inputMode="numeric"
                       min={1}
-                      value={form.leadTime.min}
-                      onChange={(e) =>
-                        updateField('leadTime', {
-                          ...form.leadTime,
-                          min: Number(e.target.value) || 1,
-                        })
-                      }
-                      className="w-16 min-h-[42px] border border-[var(--line-hairline)] bg-limestone px-2 text-base sm:text-sm text-timber"
+                      value={form.leadTime?.min ?? ''}
+                      placeholder="—"
+                      onChange={(e) => {
+                        const val = e.target.value ? Number(e.target.value) : undefined;
+                        updateField(
+                          'leadTime',
+                          val
+                            ? {
+                                min: val,
+                                max: form.leadTime?.max ?? val + 2,
+                                unit: 'weeks',
+                              }
+                            : undefined
+                        );
+                      }}
+                      className="w-16 min-h-[42px] border border-[var(--q-line)] bg-paper px-2 text-base sm:text-sm text-ink"
                     />
-                    <span className="text-ash">–</span>
+                    <span className="text-ink-muted">–</span>
                     <input
                       type="number"
                       inputMode="numeric"
                       min={1}
-                      value={form.leadTime.max}
-                      onChange={(e) =>
-                        updateField('leadTime', {
-                          ...form.leadTime,
-                          max: Number(e.target.value) || 1,
-                        })
-                      }
-                      className="w-16 min-h-[42px] border border-[var(--line-hairline)] bg-limestone px-2 text-base sm:text-sm text-timber"
+                      value={form.leadTime?.max ?? ''}
+                      placeholder="—"
+                      onChange={(e) => {
+                        const val = e.target.value ? Number(e.target.value) : undefined;
+                        updateField(
+                          'leadTime',
+                          val
+                            ? {
+                                min: form.leadTime?.min ?? Math.max(1, val - 2),
+                                max: val,
+                                unit: 'weeks',
+                              }
+                            : undefined
+                        );
+                      }}
+                      className="w-16 min-h-[42px] border border-[var(--q-line)] bg-paper px-2 text-base sm:text-sm text-ink"
                     />
                   </div>
 
@@ -957,7 +970,7 @@ export function ProductFormModal({
                         e.target.value as 'indoor' | 'covered-outdoor'
                       )
                     }
-                    className="min-h-[44px] border border-[var(--line-hairline)] bg-limestone px-3 text-base sm:text-sm text-timber"
+                    className="min-h-[44px] border border-[var(--q-line)] bg-paper px-3 text-base sm:text-sm text-ink"
                   >
                     <option value="indoor">Indoor Use</option>
                     <option value="covered-outdoor">Covered Outdoor</option>
@@ -965,7 +978,7 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-2">
-                  <span className="block type-mono text-ash uppercase">Materials</span>
+                  <span className="block type-mono text-ink-muted uppercase">Materials</span>
                   <div className="flex flex-wrap gap-2">
                     {MATERIALS.map((mat) => {
                       const active = form.materials.includes(mat.slug);
@@ -976,8 +989,8 @@ export function ProductFormModal({
                           onClick={() => toggleMaterial(mat.slug)}
                           className={`min-h-[40px] px-3.5 type-mono border transition-colors cursor-pointer ${
                             active
-                              ? 'bg-basalt text-chalk border-basalt'
-                              : 'border-[var(--line-hairline)] text-ash hover:text-timber'
+                              ? 'bg-black-q text-paper border-black-q'
+                              : 'border-[var(--q-line)] bg-paper text-ink-muted hover:text-ink'
                           }`}
                         >
                           {mat.name}
@@ -988,25 +1001,25 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block type-mono text-ash uppercase">Care Instructions</label>
+                  <label className="block type-mono text-ink-muted uppercase">Care Instructions</label>
                   <textarea
                     rows={2}
                     value={form.care}
                     onChange={(e) => updateField('care', e.target.value)}
-                    className="w-full border border-[var(--line-hairline)] bg-limestone p-3 text-base sm:text-sm text-timber focus:border-narra focus:outline-none"
+                    className="w-full border border-[var(--q-line)] bg-paper p-3 text-base sm:text-sm text-ink focus:border-grain focus:outline-none"
                   />
                 </div>
               </section>
 
-              {/* Safe-Area Sticky Footer */}
+              {/* Sticky Footer */}
               <div
-                className="sticky bottom-0 -mx-4 sm:-mx-8 px-4 sm:px-8 pt-3.5 border-t border-[var(--line-hairline)] bg-limestone grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-3"
+                className="sticky bottom-0 -mx-4 sm:-mx-8 px-4 sm:px-8 pt-3.5 border-t border-[var(--q-line)] bg-paper grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-3"
                 style={{ paddingBottom: 'calc(14px + env(safe-area-inset-bottom))' }}
               >
                 <button
                   type="button"
                   onClick={onClose}
-                  className="btn-outline min-h-[48px] px-6 border border-timber text-timber type-label cursor-pointer"
+                  className="btn-outline min-h-[48px] px-6 border border-black-q text-ink type-label cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1016,7 +1029,7 @@ export function ProductFormModal({
                   className="btn-primary min-h-[48px] px-7 type-label inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  <span>{isEdit ? 'Save Changes' : 'Create Product'}</span>
+                  <span>{isEdit ? 'Save Changes' : 'Create Piece'}</span>
                 </button>
               </div>
             </form>
