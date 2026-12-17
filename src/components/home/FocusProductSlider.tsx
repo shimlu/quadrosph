@@ -50,8 +50,8 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
       const distPx = Math.abs(slideCenter - trackCenter);
       const norm = Math.min(distPx / Math.max(rect.width, 1), 1.35);
 
-      const scale = 1 - Math.min(norm, 1) * 0.16;
-      const opacity = 1 - Math.min(norm, 1) * 0.48;
+      const scale = 1 - Math.min(norm, 1) * 0.12;
+      const opacity = 1 - Math.min(norm, 1) * 0.38;
 
       el.style.transform = `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
       el.style.opacity = opacity.toFixed(3);
@@ -175,7 +175,7 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
 
   return (
     <div
-      className="select-none"
+      className="select-none pb-4 md:pb-0"
       role="region"
       aria-label="Featured furniture categories"
       tabIndex={0}
@@ -190,7 +190,7 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
         onPointerCancel={endPointerDrag}
         onDragStart={(e) => e.preventDefault()}
         onClickCapture={onClickCapture}
-        className="no-scrollbar flex items-center gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory py-4 px-[13vw] sm:px-[28vw] lg:px-[34vw] cursor-grab active:cursor-grabbing"
+        className="no-scrollbar -mx-4 sm:-mx-8 lg:-mx-12 flex items-center gap-3 sm:gap-6 overflow-x-auto snap-x snap-mandatory py-4 px-[17vw] sm:px-[28vw] lg:px-[34vw] cursor-grab active:cursor-grabbing"
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {categories.map((cat, idx) => {
@@ -202,7 +202,7 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
               ref={(el) => {
                 slideRefs.current[idx] = el;
               }}
-              className="snap-center shrink-0 w-[74vw] sm:w-[44vw] lg:w-[32vw] max-w-[460px] aspect-[4/5] will-change-transform"
+              className="snap-center shrink-0 w-[66vw] sm:w-[44vw] lg:w-[32vw] max-w-[460px] aspect-[4/5] will-change-transform"
             >
               {isCenter ? (
                 <TransitionLink
@@ -217,7 +217,7 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
                       alt={cat.name}
                       cropMode={cat.cropMode}
                       objectPosition={cat.imagePosition}
-                      sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 32vw"
+                      sizes="(max-width: 640px) 66vw, (max-width: 1024px) 44vw, 32vw"
                     />
                   </div>
                   {/* Diamond index badge */}
@@ -259,6 +259,39 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
         })}
       </div>
 
+      {/* Hairline Progress & Arrow Controls (directly below track, clear of mobile thumb nav) */}
+      <div className="mx-auto mt-5 flex max-w-[540px] items-center gap-4">
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous category"
+          className="btn-icon group inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center border border-[var(--q-line)] bg-paper text-ink cursor-pointer"
+        >
+          <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+        </button>
+
+        <div className="flex flex-1 items-center gap-3">
+          <div className="relative h-px flex-1 bg-[var(--q-line)]" aria-hidden="true">
+            <div
+              className="absolute top-0 left-0 h-px bg-grain transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+          <span className="type-mono text-ink-muted shrink-0 text-xs">
+            {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next category"
+          className="btn-icon group inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center border border-[var(--q-line)] bg-paper text-ink cursor-pointer"
+        >
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+        </button>
+      </div>
+
       {/* Active Slide Caption + View All Furniture Button */}
       <div className="mx-auto max-w-[540px] pt-6 text-center space-y-2">
         <AnimatePresence mode="wait">
@@ -284,39 +317,6 @@ export function FocusProductSlider({ categories }: FocusProductSliderProps) {
             Browse all furniture
           </TransitionLink>
         </div>
-      </div>
-
-      {/* Hairline Progress & Arrow Controls */}
-      <div className="mt-8 flex items-center gap-6">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous category"
-            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--q-line)] bg-paper text-ink cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next category"
-            className="btn-icon group inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--q-line)] bg-paper text-ink cursor-pointer"
-          >
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
-        </div>
-
-        <div className="relative h-px flex-1 bg-[var(--q-line)]" aria-hidden="true">
-          <div
-            className="absolute top-0 left-0 h-px bg-grain transition-all duration-300"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-
-        <span className="type-mono text-ink-muted shrink-0">
-          {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-        </span>
       </div>
     </div>
   );
