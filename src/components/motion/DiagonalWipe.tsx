@@ -27,14 +27,13 @@ export function DiagonalWipe({
   }
 
   const initialClip = 'polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)';
-  const midClip = 'polygon(0% 100%, 100% 0%, 100% 100%, 0% 100%)';
   const fullClip = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
 
   if (immediate) {
     return (
       <motion.div
         initial={{ clipPath: initialClip, opacity: 0.85 }}
-        animate={{ clipPath: [initialClip, midClip, fullClip], opacity: 1 }}
+        animate={{ clipPath: fullClip, opacity: 1 }}
         transition={{ duration: 0.72, delay, ease: EASE_SETTLE }}
         className={className}
       >
@@ -46,8 +45,8 @@ export function DiagonalWipe({
   return (
     <motion.div
       initial={{ clipPath: initialClip, opacity: 0.85 }}
-      whileInView={{ clipPath: [initialClip, midClip, fullClip], opacity: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
+      whileInView={{ clipPath: fullClip, opacity: 1 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.72, delay, ease: EASE_SETTLE }}
       className={className}
     >

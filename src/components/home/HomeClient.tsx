@@ -6,6 +6,7 @@ import type { Product } from '@/types/catalog';
 import { IntroLoader } from '@/components/home/IntroLoader';
 import { HeroDiamondCollage } from '@/components/home/HeroDiamondCollage';
 import { ServicesMarquee } from '@/components/home/ServicesMarquee';
+import { FeaturedPiecesSection } from '@/components/home/FeaturedPiecesSection';
 import { ServicesIndex } from '@/components/home/ServicesIndex';
 import { FocusProductSlider } from '@/components/home/FocusProductSlider';
 import { LiveEdgeSpotlight } from '@/components/home/LiveEdgeSpotlight';
@@ -32,6 +33,9 @@ export function HomeClient({ products }: HomeClientProps) {
 
       {/* 5.2 Velocity-aware 7-Services Marquee Strip */}
       <ServicesMarquee />
+
+      {/* 5.25 Featured Pieces Showcase (Admin-driven) */}
+      <FeaturedPiecesSection products={products} />
 
       {/* 5.3 "What we build": Interactive Services Index */}
       <ServicesIndex />

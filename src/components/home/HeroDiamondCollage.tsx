@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { BRAND } from '@/data/brand';
 import { SplitText } from '@/components/motion/SplitText';
 import { TransitionLink } from '@/components/motion/TransitionLink';
@@ -13,54 +13,79 @@ import { useQuote } from '@/components/providers/QuoteProvider';
 interface CollageTile {
   src: string;
   alt: string;
+  label: string;
+  category: string;
+  href: string;
   objectPosition?: string;
   positionClass: string;
   sizeClass: string;
   speed: number;
   offsetFrom: { x: number; y: number };
   priority?: boolean;
+  featuredShadow?: boolean;
 }
 
 const COLLAGE_TILES: CollageTile[] = [
   {
     src: '/images/quadros/dining-sets/live-edge-dining-set-curved-armchairs.jpg',
     alt: 'Live-edge solid wood dining table with curved armchairs and cushioned seats',
-    positionClass: 'top-[6%] left-[20%] sm:left-[23%] z-20',
-    sizeClass: 'h-[200px] w-[200px] sm:h-[250px] sm:w-[250px] lg:h-[285px] lg:w-[285px]',
+    label: 'Live-Edge Slab Dining Set',
+    category: 'Dining Sets',
+    href: '/products/category/dining-sets',
+    positionClass: 'top-[4%] left-[20%] sm:left-[22%] z-20',
+    sizeClass:
+      'h-[225px] w-[225px] sm:h-[295px] sm:w-[295px] lg:h-[345px] lg:w-[345px] xl:h-[375px] xl:w-[375px]',
     speed: -24,
     offsetFrom: { x: -30, y: -26 },
     priority: true,
+    featuredShadow: true,
   },
   {
     src: '/images/quadros/panel-doors/pivot-panel-door-storefront.jpg',
     alt: 'Horizontal-grooved solid wood pivot door set in a black steel storefront frame',
+    label: 'Storefront Wood Pivot Door',
+    category: 'Doors & Jambs',
+    href: '/products/category/doors-and-jambs',
     objectPosition: '58% 42%',
-    positionClass: 'top-[4%] right-[2%] sm:right-[4%] z-10',
-    sizeClass: 'h-[145px] w-[145px] sm:h-[180px] sm:w-[180px] lg:h-[205px] lg:w-[205px]',
+    positionClass: 'top-[2%] right-[1%] sm:right-[2%] z-10',
+    sizeClass:
+      'h-[165px] w-[165px] sm:h-[215px] sm:w-[215px] lg:h-[250px] lg:w-[250px] xl:h-[270px] xl:w-[270px]',
     speed: 32,
     offsetFrom: { x: 34, y: -24 },
   },
   {
     src: '/images/quadros/upholstery/curved-velvet-lounge-sofa.jpg',
     alt: 'Custom serpentine three-tier blush velvet lounge sofa in a commercial interior',
-    positionClass: 'top-[40%] left-[2%] sm:left-[4%] z-10',
-    sizeClass: 'h-[150px] w-[150px] sm:h-[185px] sm:w-[185px] lg:h-[210px] lg:w-[210px]',
+    label: 'Serpentine Velvet Lounge Sofa',
+    category: 'Upholstery',
+    href: '/products/category/upholstery',
+    positionClass: 'top-[35%] left-[0%] sm:left-[1%] z-10',
+    sizeClass:
+      'h-[170px] w-[170px] sm:h-[220px] sm:w-[220px] lg:h-[255px] lg:w-[255px] xl:h-[275px] xl:w-[275px]',
     speed: 26,
     offsetFrom: { x: -36, y: 20 },
   },
   {
     src: '/images/quadros/bed-frames/solid-wood-bunk-bed-golden-hour.jpg',
     alt: 'Solid wood double-deck bunk bed frame built with guardrails and integrated ladder',
-    positionClass: 'bottom-[4%] left-[26%] sm:left-[29%] z-20',
-    sizeClass: 'h-[160px] w-[160px] sm:h-[195px] sm:w-[195px] lg:h-[225px] lg:w-[225px]',
+    label: 'Solid Wood Bunk Bed Frame',
+    category: 'Bed Frames',
+    href: '/products/category/bed-frames',
+    positionClass: 'bottom-[5%] left-[24%] sm:left-[26%] z-20',
+    sizeClass:
+      'h-[180px] w-[180px] sm:h-[235px] sm:w-[235px] lg:h-[270px] lg:w-[270px] xl:h-[290px] xl:w-[290px]',
     speed: -18,
     offsetFrom: { x: 18, y: 36 },
   },
   {
     src: '/images/quadros/dining-sets/fluted-pedestal-dining-set-terracotta.jpg',
     alt: 'Fluted cylindrical pedestal dining table paired with terracotta upholstered chairs',
-    positionClass: 'bottom-[14%] right-[2%] sm:right-[6%] z-10',
-    sizeClass: 'h-[135px] w-[135px] sm:h-[165px] sm:w-[165px] lg:h-[190px] lg:w-[190px]',
+    label: 'Fluted Pedestal Dining Set',
+    category: 'Dining Sets',
+    href: '/products/category/dining-sets',
+    positionClass: 'bottom-[9%] right-[2%] sm:right-[3%] z-10',
+    sizeClass:
+      'h-[165px] w-[165px] sm:h-[215px] sm:w-[215px] lg:h-[245px] lg:w-[245px] xl:h-[265px] xl:w-[265px]',
     speed: 38,
     offsetFrom: { x: 36, y: 30 },
   },
@@ -69,11 +94,15 @@ const COLLAGE_TILES: CollageTile[] = [
 function ParallaxDiamondTile({
   tile,
   index,
+  isActive,
+  onActivate,
   scrollYProgress,
   reduced,
 }: {
   tile: CollageTile;
   index: number;
+  isActive: boolean;
+  onActivate: () => void;
   scrollYProgress: ReturnType<typeof useScroll>['scrollYProgress'];
   reduced: boolean;
 }) {
@@ -98,27 +127,54 @@ function ParallaxDiamondTile({
         delay: 0.12 + index * 0.08,
         ease: EASE_SETTLE,
       }}
-      whileHover={reduced ? undefined : { y: -8, scale: 1.03 }}
-      className={`absolute ${tile.positionClass} ${tile.sizeClass} group transition-shadow`}
+      whileHover={reduced ? undefined : { y: -8, scale: 1.04 }}
+      className={`absolute ${tile.positionClass} ${tile.sizeClass} hover:z-30 focus-within:z-30 group transition-shadow ${
+        tile.featuredShadow ? 'drop-shadow-[0_24px_38px_rgba(13,13,13,0.18)]' : ''
+      }`}
     >
-      <Diamond
-        framed
-        bevel
-        className="h-full w-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      <TransitionLink
+        href={tile.href}
+        onMouseEnter={onActivate}
+        onFocus={onActivate}
+        aria-label={`${tile.label} — ${tile.category}`}
+        className="relative block h-full w-full focus:outline-none"
       >
-        <div className="relative h-full w-full bg-charcoal">
-          <Image
-            src={tile.src}
-            alt={tile.alt}
-            fill
-            priority={tile.priority}
-            sizes="(max-width: 640px) 200px, (max-width: 1024px) 250px, 290px"
-            style={tile.objectPosition ? { objectPosition: tile.objectPosition } : undefined}
-            className="object-cover q-photo-grade transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-          />
-          <div className="pointer-events-none absolute inset-0 q-grain-overlay" />
-        </div>
-      </Diamond>
+        <Diamond
+          framed
+          bevel
+          className="h-full w-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        >
+          <div className="relative h-full w-full bg-charcoal">
+            <Image
+              src={tile.src}
+              alt={tile.alt}
+              fill
+              priority={tile.priority}
+              sizes="(max-width: 640px) 230px, (max-width: 1024px) 300px, 385px"
+              style={tile.objectPosition ? { objectPosition: tile.objectPosition } : undefined}
+              className="object-cover q-photo-grade transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-0 q-grain-overlay" />
+            {/* Subtle sheen & warm grain highlight on hover/active */}
+            <div
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-tr from-black-q/35 via-transparent to-grain/20 transition-opacity duration-300 ${
+                isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+              }`}
+              aria-hidden="true"
+            />
+          </div>
+        </Diamond>
+
+        {/* Warm grain corner indicator */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-[6%] left-1/2 -translate-x-1/2 h-2.5 w-2.5 rotate-45 border border-black-q transition-all duration-300 ${
+            isActive
+              ? 'bg-grain scale-110 opacity-100'
+              : 'bg-paper/80 scale-75 opacity-0 group-hover:opacity-100 group-hover:scale-100'
+          }`}
+        />
+      </TransitionLink>
     </motion.div>
   );
 }
@@ -127,6 +183,7 @@ export function HeroDiamondCollage() {
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduce = Boolean(useReducedMotion());
   const { openDrawer } = useQuote();
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -134,6 +191,7 @@ export function HeroDiamondCollage() {
   });
 
   const clusterRotate = useTransform(scrollYProgress, [0, 1], [0, 2]);
+  const activeTile = COLLAGE_TILES[activeIndex] ?? COLLAGE_TILES[0];
 
   return (
     <section
@@ -221,18 +279,79 @@ export function HeroDiamondCollage() {
           <div className="lg:col-span-7">
             <motion.div
               style={shouldReduce ? undefined : { rotate: clusterRotate }}
-              className="relative mx-auto h-[370px] sm:h-[480px] lg:h-[560px] w-full max-w-[680px]"
+              className="relative mx-auto h-[430px] sm:h-[560px] lg:h-[650px] xl:h-[700px] w-full max-w-[820px] lg:-mr-6 xl:-mr-10"
             >
+              {/* Architectural hairline diamond halo & diagonal drafting lines */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              >
+                <div className="h-[290px] w-[290px] sm:h-[390px] sm:w-[390px] lg:h-[460px] lg:w-[460px] rotate-45 border border-black-q/15" />
+                <div className="absolute h-px w-[85%] rotate-45 bg-black-q/10" />
+                <div className="absolute h-px w-[85%] -rotate-45 bg-black-q/10" />
+              </div>
+
+              {/* Matte charcoal bevelled accent diamond (top-left vertex) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[12%] left-[8%] sm:left-[10%] z-10 h-9 w-9 sm:h-11 sm:w-11"
+              >
+                <Diamond bevel className="h-full w-full" innerClassName="bg-charcoal" />
+              </div>
+
+              {/* Crisp outline accent diamond with warm grain dot (bottom-left vertex) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[12%] left-[12%] sm:left-[14%] z-10 h-7 w-7 sm:h-9 sm:w-9 rotate-45 border-2 border-black-q flex items-center justify-center bg-mist/80"
+              >
+                <span className="h-2 w-2 bg-grain" />
+              </div>
+
               {COLLAGE_TILES.map((tile, idx) => (
                 <ParallaxDiamondTile
                   key={tile.src}
                   tile={tile}
                   index={idx}
+                  isActive={activeIndex === idx}
+                  onActivate={() => setActiveIndex(idx)}
                   scrollYProgress={scrollYProgress}
                   reduced={shouldReduce}
                 />
               ))}
             </motion.div>
+
+            {/* Sleek architectural readout bar for hovered/focused tile */}
+            <div className="mt-3 mx-auto max-w-[820px] lg:-mr-6 xl:-mr-10">
+              <TransitionLink
+                href={activeTile.href}
+                className="group flex items-center justify-between gap-4 border-2 border-black-q bg-paper/90 px-4 py-3 hover:bg-black-q hover:text-paper transition-colors duration-200"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="type-mono text-xs text-grain group-hover:text-grain-light shrink-0">
+                    0{activeIndex + 1} / 0{COLLAGE_TILES.length}
+                  </span>
+                  <span className="h-3.5 w-px bg-black-q/20 group-hover:bg-paper/20 shrink-0" aria-hidden="true" />
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={activeTile.src}
+                      initial={shouldReduce ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={shouldReduce ? undefined : { opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2, ease: EASE_SETTLE }}
+                      className="flex flex-wrap items-baseline gap-x-2.5 min-w-0"
+                    >
+                      <span className="type-eyebrow text-[9px] tracking-[0.2em] text-ink-muted group-hover:text-ash-q">
+                        {activeTile.category}
+                      </span>
+                      <span className="text-sm font-medium truncate">{activeTile.label}</span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+                <span className="type-mono text-xs shrink-0 transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
+              </TransitionLink>
+            </div>
           </div>
         </div>
 

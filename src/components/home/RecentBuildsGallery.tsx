@@ -204,7 +204,7 @@ export function RecentBuildsGallery() {
         {/* Masonry-feel Reflowing Grid */}
         <motion.div
           layout
-          className="pt-10 columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
+          className="pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
         >
           <AnimatePresence mode="popLayout">
             {visibleBuilds.map((build) => (
@@ -215,9 +215,8 @@ export function RecentBuildsGallery() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={shouldReduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, ease: EASE_SETTLE }}
-                className="break-inside-avoid"
               >
-                <DiagonalWipe>
+                <DiagonalWipe immediate={filter !== 'All'}>
                   <button
                     type="button"
                     onClick={() => setSelectedId(build.id)}

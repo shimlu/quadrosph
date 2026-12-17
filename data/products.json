@@ -2,7 +2,7 @@
   {
     "slug": "single-slab-live-edge-table",
     "sku": "QDR-LE-01",
-    "name": "Live Edge Slab Table & Armchair Set",
+    "name": "Live Edge",
     "collection": "Live Edge Tables",
     "category": "live-edge-tables",
     "story": "Single-slab live-edge tabletop with natural sapwood border, paired with solid wood trestle legs and sculpted curved armchairs.",
@@ -366,7 +366,7 @@
       "pivot-panel-entry-door",
       "raised-panel-double-doors"
     ],
-    "featured": true,
+    "featured": false,
     "priceNote": "Made to order — message for a free quote"
   },
   {
@@ -423,7 +423,7 @@
       "carved-fluted-arch-double-doors",
       "raised-panel-double-doors"
     ],
-    "featured": true,
+    "featured": false,
     "priceNote": "Made to order — message for a free quote"
   },
   {
@@ -543,7 +543,7 @@
       "grid-tufted-l-sectional-sofa",
       "boucle-channel-lounge-chair"
     ],
-    "featured": true,
+    "featured": false,
     "priceNote": "Made to order — message for a free quote"
   },
   {
@@ -598,7 +598,7 @@
       "curved-velvet-lounge-sofa",
       "boucle-channel-lounge-chair"
     ],
-    "featured": true,
+    "featured": false,
     "priceNote": "Made to order — message for a free quote"
   },
   {
